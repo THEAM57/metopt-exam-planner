@@ -1,0 +1,231 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="905" viewBox="0 0 1280 905" role="img" aria-labelledby="title desc">
+  <title id="title">Общая блок-схема решения</title>
+  <desc id="desc">Чтение JSON, проверка данных, запуск выбранных методов по каждому критерию, сопоставление результатов и вывод журнала.</desc>
+  <rect width="1280" height="905" fill="#fff" />
+  <g id="flows" fill="none" stroke="#171717" stroke-width="1.8" stroke-linejoin="miter">
+    <g data-from="start" data-to="input">
+      <path d="M 305 122 L 305 139" />
+      <polygon points="305,139 301,130 309,130" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="input" data-to="valid">
+      <path d="M 305 205 L 305 220" />
+      <polygon points="305,220 301,211 309,211" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="valid" data-to="error">
+      <path d="M 472.5 258 L 510 258" />
+      <polygon points="510,258 501,262 501,254" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="error-enter" data-to="error">
+      <path d="M 609 175 L 609 227" />
+      <polygon points="609,227 605,218 613,218" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="error" data-to="error-end">
+      <path d="M 609 289 L 609 317" />
+      <polygon points="609,317 605,308 613,308" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="valid" data-to="setup">
+      <path d="M 305 296 L 305 319.5" />
+      <polygon points="305,319.5 301,310.5 309,310.5" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="setup" data-to="criteria-test">
+      <path d="M 305 382.5 L 305 420" />
+      <polygon points="305,420 301,411 309,411" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="next-enter" data-merge="true">
+      <path d="M 87 403 L 305 403" />
+      <polygon points="305,403 296,407 296,399" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="criteria-test" data-to="finish-return">
+      <path d="M 487.5 458 L 592 458" />
+      <polygon points="592,458 583,462 583,454" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="criteria-test" data-to="choose-criterion">
+      <path d="M 305 496 L 305 523.5" />
+      <polygon points="305,523.5 301,514.5 309,514.5" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="choose-criterion" data-to="run-return">
+      <path d="M 305 578.5 L 305 611" />
+      <polygon points="305,611 301,602 309,602" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="finish-enter" data-to="output">
+      <path d="M 305 731 L 305 753" />
+      <polygon points="305,753 301,744 309,744" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="output" data-to="end">
+      <path d="M 305 819 L 305 841" />
+      <polygon points="305,841 301,832 309,832" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="run-enter" data-to="bellman-test">
+      <path d="M 933 117 L 933 139" />
+      <polygon points="933,139 929,130 937,130" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="bellman-test" data-to="bellman">
+      <path d="M 933 211 L 933 230.5" />
+      <polygon points="933,230.5 929,221.5 937,221.5" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="bellman-test" data-merge="true">
+      <path d="M 1099.5 175 L 1205 175 L 1205 324 L 933 324" />
+      <polygon points="933,324 942,320 942,328" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="bellman" data-to="broken-lines-test">
+      <path d="M 933 307.5 L 933 341" />
+      <polygon points="933,341 929,332 937,332" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="broken-lines-test" data-to="broken-lines">
+      <path d="M 933 423 L 933 443" />
+      <polygon points="933,443 929,434 937,434" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="broken-lines-test" data-merge="true">
+      <path d="M 1115.5 382 L 1205 382 L 1205 536 L 933 536" />
+      <polygon points="933,536 942,532 942,540" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="broken-lines" data-to="compare">
+      <path d="M 933 521 L 933 556.5" />
+      <polygon points="933,556.5 929,547.5 937,547.5" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="compare" data-to="verified">
+      <path d="M 933 629.5 L 933 654" />
+      <polygon points="933,654 929,645 937,645" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="verified" data-to="error-return">
+      <path d="M 1104 690 L 1188 690" />
+      <polygon points="1188,690 1179,694 1179,686" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="verified" data-to="append">
+      <path d="M 933 726 L 933 759" />
+      <polygon points="933,759 929,750 937,750" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="append" data-to="next-return">
+      <path d="M 933 819 L 933 848" />
+      <polygon points="933,848 929,839 937,839" fill="#171717" stroke="none" />
+    </g>
+  </g>
+  <g id="symbols">
+    <g id="start" data-kind="terminal" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="230.0" y="82.0" width="150" height="40" rx="20.0" />
+    </g>
+    <g id="input" data-kind="data" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="136.0,139.0 500.0,139.0 474.0,205.0 110.0,205.0" />
+    </g>
+    <g id="valid" data-kind="decision" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="305,220.0 472.5,258 305,296.0 137.5,258" />
+    </g>
+    <g id="error-enter" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="609" cy="158" r="17.0" />
+    </g>
+    <g id="error" data-kind="data" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="523.0,227.0 721.0,227.0 695.0,289.0 497.0,289.0" />
+    </g>
+    <g id="error-end" data-kind="terminal" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="540.0" y="317.0" width="138" height="40" rx="20.0" />
+    </g>
+    <g id="setup" data-kind="prep" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="143.5,319.5 466.5,319.5 491.5,351 466.5,382.5 143.5,382.5 118.5,351" />
+    </g>
+    <g id="next-enter" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="70" cy="403" r="17.0" />
+    </g>
+    <g id="criteria-test" data-kind="decision" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="305,420.0 487.5,458 305,496.0 122.5,458" />
+    </g>
+    <g id="finish-return" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="609" cy="458" r="17.0" />
+    </g>
+    <g id="choose-criterion" data-kind="process" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="132.0" y="523.5" width="346" height="55" rx="0" />
+    </g>
+    <g id="run-return" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="305" cy="628" r="17.0" />
+    </g>
+    <g id="finish-enter" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="305" cy="714" r="17.0" />
+    </g>
+    <g id="output" data-kind="data" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="126.0,753.0 510.0,753.0 484.0,819.0 100.0,819.0" />
+    </g>
+    <g id="end" data-kind="terminal" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="236.0" y="841.0" width="138" height="40" rx="20.0" />
+    </g>
+    <g id="run-enter" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="933" cy="100" r="17.0" />
+    </g>
+    <g id="bellman-test" data-kind="decision" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="933,139.0 1099.5,175 933,211.0 766.5,175" />
+    </g>
+    <g id="bellman" data-kind="predefined" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="742.0" y="230.5" width="382" height="77" rx="0" />
+      <line x1="754.0" x2="754.0" y1="230.5" y2="307.5" />
+      <line x1="1112.0" x2="1112.0" y1="230.5" y2="307.5" />
+    </g>
+    <g id="broken-lines-test" data-kind="decision" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="933,341.0 1115.5,382 933,423.0 750.5,382" />
+    </g>
+    <g id="broken-lines" data-kind="predefined" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="742.0" y="443.0" width="382" height="78" rx="0" />
+      <line x1="754.0" x2="754.0" y1="443.0" y2="521.0" />
+      <line x1="1112.0" x2="1112.0" y1="443.0" y2="521.0" />
+    </g>
+    <g id="compare" data-kind="process" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="693.0" y="556.5" width="480" height="73" rx="0" />
+    </g>
+    <g id="verified" data-kind="decision" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="933,654.0 1104.0,690 933,726.0 762.0,690" />
+    </g>
+    <g id="error-return" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="1205" cy="690" r="17.0" />
+    </g>
+    <g id="append" data-kind="process" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="723.0" y="759.0" width="420" height="60" rx="0" />
+    </g>
+    <g id="next-return" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="933" cy="865" r="17.0" />
+    </g>
+  </g>
+  <g id="labels" font-family="Arial, Helvetica, sans-serif" fill="#171717">
+    <text x="48" y="50.91" text-anchor="start" font-size="27" font-weight="700">Общая блок-схема решения</text>
+    <text x="305" y="108.27" text-anchor="middle" font-size="19" font-weight="400">Начало</text>
+    <text x="305" y="166.49" text-anchor="middle" font-size="19" font-weight="400">Прочитать JSON</text>
+    <text x="305" y="190.05" text-anchor="middle" font-size="19" font-weight="400">календарь, сценарии и параметры</text>
+    <text x="305" y="264.27" text-anchor="middle" font-size="19" font-weight="400">Данные допустимы?</text>
+    <text x="609" y="163.61" text-anchor="middle" font-size="17" font-weight="600">4</text>
+    <text x="609" y="252.49" text-anchor="middle" font-size="19" font-weight="400">Вывести причину</text>
+    <text x="609" y="276.05" text-anchor="middle" font-size="19" font-weight="400">ошибки</text>
+    <text x="609" y="343.27" text-anchor="middle" font-size="19" font-weight="400">Конец</text>
+    <text x="305" y="345.49" text-anchor="middle" font-size="19" font-weight="400">Подготовить списки</text>
+    <text x="305" y="369.05" text-anchor="middle" font-size="19" font-weight="400">критериев и методов</text>
+    <text x="70" y="408.61" text-anchor="middle" font-size="17" font-weight="600">3</text>
+    <text x="305" y="464.27" text-anchor="middle" font-size="19" font-weight="400">Остались критерии?</text>
+    <text x="609" y="463.61" text-anchor="middle" font-size="17" font-weight="600">2</text>
+    <text x="305" y="557.27" text-anchor="middle" font-size="19" font-weight="400">Выбрать следующий критерий</text>
+    <text x="305" y="633.61" text-anchor="middle" font-size="17" font-weight="600">1</text>
+    <text x="305" y="719.61" text-anchor="middle" font-size="17" font-weight="600">2</text>
+    <text x="305" y="780.49" text-anchor="middle" font-size="19" font-weight="400">Сохранить или вывести JSON</text>
+    <text x="305" y="804.05" text-anchor="middle" font-size="19" font-weight="400">с результатами и журналом</text>
+    <text x="305" y="867.27" text-anchor="middle" font-size="19" font-weight="400">Конец</text>
+    <text x="933" y="105.61" text-anchor="middle" font-size="17" font-weight="600">1</text>
+    <text x="933" y="181.27" text-anchor="middle" font-size="19" font-weight="400">Выбран Беллман?</text>
+    <text x="933" y="263.49" text-anchor="middle" font-size="19" font-weight="400">Схема Беллмана · рис. 1</text>
+    <text x="933" y="287.05" text-anchor="middle" font-size="19" font-weight="400">Календарь и значение критерия</text>
+    <text x="933" y="388.27" text-anchor="middle" font-size="19" font-weight="400">Выбран метод ломаных?</text>
+    <text x="933" y="476.49" text-anchor="middle" font-size="19" font-weight="400">Метод ломаных · рис. 2</text>
+    <text x="933" y="500.05" text-anchor="middle" font-size="19" font-weight="400">Дробные часы и границы баллов</text>
+    <text x="933" y="588.07" text-anchor="middle" font-size="17" font-weight="400">Проверить результаты. Если выбраны оба метода,</text>
+    <text x="933" y="609.15" text-anchor="middle" font-size="17" font-weight="400">сопоставить верхнюю границу с результатом Беллмана</text>
+    <text x="933" y="696.27" text-anchor="middle" font-size="19" font-weight="400">Проверки пройдены?</text>
+    <text x="1205" y="695.61" text-anchor="middle" font-size="17" font-weight="600">4</text>
+    <text x="933" y="783.49" text-anchor="middle" font-size="19" font-weight="400">Добавить результат расчёта</text>
+    <text x="933" y="807.05" text-anchor="middle" font-size="19" font-weight="400">по текущему критерию</text>
+    <text x="933" y="870.61" text-anchor="middle" font-size="17" font-weight="600">3</text>
+    <text x="475" y="250.61" text-anchor="start" font-size="17" font-weight="400">Нет</text>
+    <text x="319" y="313.61" text-anchor="start" font-size="17" font-weight="400">Да</text>
+    <text x="508" y="451.61" text-anchor="start" font-size="17" font-weight="400">Нет</text>
+    <text x="319" y="515.61" text-anchor="start" font-size="17" font-weight="400">Да</text>
+    <text x="947" y="223.61" text-anchor="start" font-size="17" font-weight="400">Да</text>
+    <text x="1115" y="168.61" text-anchor="start" font-size="17" font-weight="400">Нет</text>
+    <text x="947" y="437.61" text-anchor="start" font-size="17" font-weight="400">Да</text>
+    <text x="1128" y="375.61" text-anchor="start" font-size="17" font-weight="400">Нет</text>
+    <text x="1123" y="683.61" text-anchor="start" font-size="17" font-weight="400">Нет</text>
+    <text x="947" y="749.61" text-anchor="start" font-size="17" font-weight="400">Да</text>
+  </g>
+</svg>
