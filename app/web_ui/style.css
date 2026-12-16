@@ -16,6 +16,10 @@
   --graphite: linear-gradient(130deg, #393b3e, #252629 53%, #17181b);
   --landscape: var(--ocean);
   --scene-position: 50% 50%;
+  --scene-shade: linear-gradient(180deg, #090e1350, #090e1320 47%, #080b10a6);
+}
+:root[data-scene=ocean] {
+  --scene-shade: linear-gradient(180deg, #18252014, transparent 52%, #14241e40);
 }
 :root[data-scene=forest] { --landscape: var(--forest); }
 :root[data-scene=lake] { --landscape: var(--lake); }
@@ -28,7 +32,7 @@ body:has(dialog[open]) { overflow: hidden; }
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, #090e1350, #090e1320 47%, #080b10a6) center / cover,
+  background: var(--scene-shade) center / cover,
     var(--landscape) var(--scene-position) / cover no-repeat, #252b2e;
 }
 .wrap { width: min(1036px, 100% - 80px); margin: clamp(32px, 7vh, 78px) auto; }
@@ -254,7 +258,7 @@ fieldset .options { padding-bottom: 0; }
 .close:hover { background: #fff2; }
 #loading { color: var(--muted); padding: 4px 0 24px; }
 @media (max-width: 700px) {
-  :root[data-scene=ocean] { --scene-position: 57% 50%; }
+  :root[data-scene=ocean] { --scene-position: 39% 50%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
