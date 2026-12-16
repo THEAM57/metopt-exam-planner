@@ -1,0 +1,215 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="905" viewBox="0 0 1280 905" role="img" aria-labelledby="title desc">
+  <title id="title">Рисунок 2. Метод ломаных</title>
+  <desc id="desc">Построение верхней оценки непрерывной задачи, проверка точности и добавление новой точки испытания.</desc>
+  <rect width="1280" height="905" fill="#fff" />
+  <g id="flows" fill="none" stroke="#171717" stroke-width="1.8" stroke-linejoin="miter">
+    <g data-from="start" data-to="input">
+      <path d="M 305 122 L 305 142" />
+      <polygon points="305,142 301,133 309,133" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="input" data-to="validate">
+      <path d="M 305 200 L 305 216" />
+      <polygon points="305,216 301,207 309,207" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="validate" data-to="input-error">
+      <path d="M 477.5 255 L 516.5 255" />
+      <polygon points="516.5,255 507.5,259 507.5,251" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="input-error" data-to="error-end">
+      <path d="M 616 284 L 616 309" />
+      <polygon points="616,309 612,300 620,300" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="validate" data-to="setup">
+      <path d="M 305 294 L 305 319" />
+      <polygon points="305,319 301,310 309,310" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="setup" data-to="single-point-test">
+      <path d="M 305 381 L 305 405" />
+      <polygon points="305,405 301,396 309,396" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="single-point-test" data-to="single-point">
+      <path d="M 437.5 443 L 503 443" />
+      <polygon points="503,443 494,447 494,439" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="single-point-test" data-to="first-points">
+      <path d="M 305 481 L 305 508" />
+      <polygon points="305,508 301,499 309,499" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="single-point" data-to="success">
+      <path d="M 616 476 L 616 698 L 774 698" />
+      <polygon points="774,698 765,702 765,694" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="first-points" data-to="first-points-return">
+      <path d="M 305 570 L 305 598" />
+      <polygon points="305,598 301,589 309,589" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="status-enter" data-to="status">
+      <path d="M 305 711 L 305 734.5" />
+      <polygon points="305,734.5 301,725.5 309,725.5" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="status" data-to="status-end">
+      <path d="M 305 803.5 L 305 835" />
+      <polygon points="305,835 301,826 309,826" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="search-enter" data-to="compute-bounds">
+      <path d="M 950 119 L 950 148" />
+      <polygon points="950,148 946,139 954,139" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="compute-bounds" data-to="gap-test">
+      <path d="M 950 224 L 950 244" />
+      <polygon points="950,244 946,235 954,235" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="gap-test" data-to="gap-return">
+      <path d="M 1096 283 L 1176 283" />
+      <polygon points="1176,283 1167,287 1167,279" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="gap-test" data-to="interior-test">
+      <path d="M 950 322 L 950 350" />
+      <polygon points="950,350 946,341 954,341" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="interior-test" data-to="interior-return">
+      <path d="M 1090 389 L 1176 389" />
+      <polygon points="1176,389 1167,393 1167,385" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="interior-test" data-to="add-point">
+      <path d="M 950 428 L 950 454" />
+      <polygon points="950,454 946,445 954,445" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="add-point" data-merge="true">
+      <path d="M 950 518 L 950 559 L 746 559 L 746 134 L 950 134" />
+      <polygon points="950,134 941,138 941,130" fill="#171717" stroke="none" />
+    </g>
+    <g>
+      <path d="M 746 355 L 746 345" />
+      <polygon points="746,345 750,354 742,354" fill="#171717" stroke="none" />
+    </g>
+    <g>
+      <path d="M 850 559 L 840 559" />
+      <polygon points="840,559 849,555 849,563" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="success-enter" data-to="success">
+      <path d="M 950 636 L 950 666" />
+      <polygon points="950,666 946,657 954,657" fill="#171717" stroke="none" />
+    </g>
+    <g data-from="success" data-to="end">
+      <path d="M 950 730 L 950 761" />
+      <polygon points="950,761 946,752 954,752" fill="#171717" stroke="none" />
+    </g>
+  </g>
+  <g id="symbols">
+    <g id="start" data-kind="terminal" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="230.0" y="82.0" width="150" height="40" rx="20.0" />
+    </g>
+    <g id="input" data-kind="data" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="128.5,142.0 507.5,142.0 481.5,200.0 102.5,200.0" />
+    </g>
+    <g id="validate" data-kind="decision" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="305,216.0 477.5,255 305,294.0 132.5,255" />
+    </g>
+    <g id="input-error" data-kind="data" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="529.5,226.0 728.5,226.0 702.5,284.0 503.5,284.0" />
+    </g>
+    <g id="error-end" data-kind="terminal" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="547.0" y="309.0" width="138" height="40" rx="20.0" />
+    </g>
+    <g id="setup" data-kind="prep" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="135.0,319.0 475.0,319.0 500.0,350 475.0,381.0 135.0,381.0 110.0,350" />
+    </g>
+    <g id="single-point-test" data-kind="decision" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="305,405.0 437.5,443 305,481.0 172.5,443" />
+    </g>
+    <g id="single-point" data-kind="process" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="503.0" y="410.0" width="226" height="66" rx="0" />
+    </g>
+    <g id="first-points" data-kind="process" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="110.0" y="508.0" width="390" height="62" rx="0" />
+    </g>
+    <g id="first-points-return" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="305" cy="615" r="17.0" />
+    </g>
+    <g id="status-enter" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="305" cy="694" r="17.0" />
+    </g>
+    <g id="status" data-kind="data" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="111.0,734.5 525.0,734.5 499.0,803.5 85.0,803.5" />
+    </g>
+    <g id="status-end" data-kind="terminal" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="236.0" y="835.0" width="138" height="40" rx="20.0" />
+    </g>
+    <g id="search-enter" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="950" cy="102" r="17.0" />
+    </g>
+    <g id="compute-bounds" data-kind="process" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="767.5" y="148.0" width="365" height="76" rx="0" />
+    </g>
+    <g id="gap-test" data-kind="decision" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="950,244.0 1096.0,283 950,322.0 804.0,283" />
+    </g>
+    <g id="gap-return" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="1193" cy="283" r="17.0" />
+    </g>
+    <g id="interior-test" data-kind="decision" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="950,350.0 1090.0,389 950,428.0 810.0,389" />
+    </g>
+    <g id="interior-return" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="1193" cy="389" r="17.0" />
+    </g>
+    <g id="add-point" data-kind="process" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="771.0" y="454.0" width="358" height="64" rx="0" />
+    </g>
+    <g id="success-enter" data-kind="connector" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <circle cx="950" cy="619" r="17.0" />
+    </g>
+    <g id="success" data-kind="data" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <polygon points="787.0,666.0 1139.0,666.0 1113.0,730.0 761.0,730.0" />
+    </g>
+    <g id="end" data-kind="terminal" fill="#fff" stroke="#171717" stroke-width="1.8">
+      <rect x="881.0" y="761.0" width="138" height="40" rx="20.0" />
+    </g>
+  </g>
+  <g id="labels" font-family="Arial, Helvetica, sans-serif" fill="#171717">
+    <text x="48" y="50.91" text-anchor="start" font-size="27" font-weight="700">Рисунок 2. Метод ломаных</text>
+    <text x="305" y="108.27" text-anchor="middle" font-size="19" font-weight="400">Начало</text>
+    <text x="305" y="165.49" text-anchor="middle" font-size="19" font-weight="400">Ввести параметры модели,</text>
+    <text x="305" y="189.05" text-anchor="middle" font-size="19" font-weight="400">режим расчёта и точность ε</text>
+    <text x="305" y="261.27" text-anchor="middle" font-size="19" font-weight="400">Данные допустимы и ε &gt; 0?</text>
+    <text x="616" y="249.49" text-anchor="middle" font-size="19" font-weight="400">Вывести причину</text>
+    <text x="616" y="273.05" text-anchor="middle" font-size="19" font-weight="400">ошибки</text>
+    <text x="616" y="335.27" text-anchor="middle" font-size="19" font-weight="400">Конец</text>
+    <text x="305" y="344.49" text-anchor="middle" font-size="19" font-weight="400">Вычислить H, M и L</text>
+    <text x="305" y="368.05" text-anchor="middle" font-size="19" font-weight="400">задать критерий f(u)</text>
+    <text x="305" y="449.27" text-anchor="middle" font-size="19" font-weight="400">M = 0?</text>
+    <text x="616" y="437.49" text-anchor="middle" font-size="19" font-weight="400">Вычислить f(0)</text>
+    <text x="616" y="461.05" text-anchor="middle" font-size="19" font-weight="400">u* ← 0, A ← f(0), U ← A</text>
+    <text x="305" y="533.49" text-anchor="middle" font-size="19" font-weight="400">Вычислить f(0) и f(M)</text>
+    <text x="305" y="557.05" text-anchor="middle" font-size="19" font-weight="400">сохранить обе точки</text>
+    <text x="305" y="620.61" text-anchor="middle" font-size="17" font-weight="600">1</text>
+    <text x="305" y="699.61" text-anchor="middle" font-size="17" font-weight="600">3</text>
+    <text x="305" y="763.49" text-anchor="middle" font-size="19" font-weight="400">Вывести u*, H − u*, A, U и статус</text>
+    <text x="305" y="787.05" text-anchor="middle" font-size="19" font-weight="400">«Заданная точность не достигнута»</text>
+    <text x="305" y="861.27" text-anchor="middle" font-size="19" font-weight="400">Конец</text>
+    <text x="950" y="107.61" text-anchor="middle" font-size="17" font-weight="600">1</text>
+    <text x="950" y="168.71" text-anchor="middle" font-size="19" font-weight="400">Найти лучший результат A в u*</text>
+    <text x="950" y="192.27" text-anchor="middle" font-size="19" font-weight="400">и максимум верхней оценки U</text>
+    <text x="950" y="215.83" text-anchor="middle" font-size="19" font-weight="400">в вершине v интервала [a, b]</text>
+    <text x="950" y="289.27" text-anchor="middle" font-size="19" font-weight="400">U − A ≤ ε?</text>
+    <text x="1193" y="288.61" text-anchor="middle" font-size="17" font-weight="600">2</text>
+    <text x="950" y="395.27" text-anchor="middle" font-size="19" font-weight="400">a &lt; v &lt; b?</text>
+    <text x="1193" y="394.61" text-anchor="middle" font-size="17" font-weight="600">3</text>
+    <text x="950" y="480.49" text-anchor="middle" font-size="19" font-weight="400">Вычислить f(v)</text>
+    <text x="950" y="504.05" text-anchor="middle" font-size="19" font-weight="400">добавить испытанную точку v</text>
+    <text x="950" y="624.61" text-anchor="middle" font-size="17" font-weight="600">2</text>
+    <text x="950" y="692.49" text-anchor="middle" font-size="19" font-weight="400">Вывести u*, H − u*, A, U</text>
+    <text x="950" y="716.05" text-anchor="middle" font-size="19" font-weight="400">и достигнутую точность U − A</text>
+    <text x="950" y="787.27" text-anchor="middle" font-size="19" font-weight="400">Конец</text>
+    <text x="490" y="248.61" text-anchor="start" font-size="17" font-weight="400">Нет</text>
+    <text x="319" y="313.61" text-anchor="start" font-size="17" font-weight="400">Да</text>
+    <text x="460" y="435.61" text-anchor="start" font-size="17" font-weight="400">Да</text>
+    <text x="319" y="499.61" text-anchor="start" font-size="17" font-weight="400">Нет</text>
+    <text x="1110" y="276.61" text-anchor="start" font-size="17" font-weight="400">Да</text>
+    <text x="964" y="341.61" text-anchor="start" font-size="17" font-weight="400">Нет</text>
+    <text x="1108" y="382.61" text-anchor="start" font-size="17" font-weight="400">Нет</text>
+    <text x="964" y="448.61" text-anchor="start" font-size="17" font-weight="400">Да</text>
+  </g>
+</svg>
