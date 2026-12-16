@@ -98,7 +98,7 @@ function updateDeadlineOptions() {
 function scenario(data) {
   const box = el('fieldset');
   const top = el('div', undefined, 'scenario-bar');
-  const remove = el('button', '×', 'close');
+  const remove = el('button', undefined, 'close');
   remove.type = 'button';
   remove.setAttribute('aria-label', 'Удалить сценарий');
   remove.onclick = () => {
