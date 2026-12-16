@@ -334,6 +334,42 @@ async function calculate(request, name) {
   }
 }
 
+const scenePicker = byId('scene-picker');
+const sceneOptions = [...scenePicker.querySelectorAll('input[name=scene]')];
+const sceneStorageKey = 'daily-map-scene';
+
+function applyScene(value) {
+  const option = sceneOptions.find(input => input.value === value) ?? sceneOptions[0];
+  document.documentElement.dataset.scene = option.value;
+  option.checked = true;
+}
+
+try {
+  applyScene(localStorage.getItem(sceneStorageKey));
+} catch {
+  applyScene('ocean');
+}
+
+scenePicker.addEventListener('change', event => {
+  applyScene(event.target.value);
+  try {
+    localStorage.setItem(sceneStorageKey, event.target.value);
+  } catch {
+    // The background still works if browser storage is unavailable.
+  }
+});
+
+scenePicker.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && scenePicker.open) {
+    scenePicker.open = false;
+    scenePicker.querySelector('summary').focus();
+  }
+});
+
+document.addEventListener('pointerdown', event => {
+  if (!scenePicker.contains(event.target)) scenePicker.open = false;
+});
+
 byId('edit').onclick = () => {
   fill(current.request, current.name);
   editor.showModal();
@@ -387,7 +423,7 @@ byId('download').onclick = () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(current.data, null, 2) + '\n'], { type: 'application/json' }));
   const link = el('a');
   link.href = url;
-  link.download = 'metopt-result.json';
+  link.download = 'daily-map-result.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };

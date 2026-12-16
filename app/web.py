@@ -11,6 +11,10 @@ ASSETS = {
     '/': ('web_ui/index.html', 'text/html'),
     '/style.css': ('web_ui/style.css', 'text/css'),
     '/planner.js': ('web_ui/planner.js', 'text/javascript'),
+    '/assets/route.svg': ('web_ui/assets/route.svg', 'image/svg+xml'),
+    '/assets/ocean.jpg': ('web_ui/assets/ocean.jpg', 'image/jpeg'),
+    '/assets/forest.jpg': ('web_ui/assets/forest.jpg', 'image/jpeg'),
+    '/assets/lake.jpg': ('web_ui/assets/lake.jpg', 'image/jpeg'),
     '/examples/two-day': ('data/two_day_example.json', 'application/json'),
     '/examples/week': ('data/week_example.json', 'application/json'),
 }
@@ -19,7 +23,9 @@ ASSETS = {
 class PlannerHandler(BaseHTTPRequestHandler):
     def send_content(self, status, content, media_type):
         self.send_response(status)
-        self.send_header('Content-Type', media_type + '; charset=utf-8')
+        if media_type.startswith('text/') or media_type == 'application/json':
+            media_type += '; charset=utf-8'
+        self.send_header('Content-Type', media_type)
         self.send_header('Content-Length', str(len(content)))
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.end_headers()
