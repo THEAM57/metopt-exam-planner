@@ -128,7 +128,6 @@ h3 { font-size: 1rem; letter-spacing: -.02em; }
 .key b { white-space: nowrap; color: var(--text); }
 .plot { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); gap: 8px; margin-top: 32px; }
 .plot + .plot { margin-top: 24px; }
-.plot.rest .column { height: 24px; }
 .day { display: block; width: 100%; min-width: 0; text-align: center; position: relative; }
 .column { height: clamp(150px, 22vh, 214px); display: flex; flex-direction: column-reverse; gap: 2px; align-items: center; justify-content: flex-start; }
 .block { width: min(74%, 78px); border-radius: 9px; display: grid; place-items: center; background: linear-gradient(150deg, #d2ccef, #a9a6d4); color: #211b34; font-size: .92rem; font-weight: 660; line-height: 1; }
@@ -147,14 +146,7 @@ h3 { font-size: 1rem; letter-spacing: -.02em; }
 .foot { min-height: 45px; font-size: .85rem; color: var(--muted); }
 .footer-actions { display: flex; gap: 20px; align-items: center; }
 .footer-actions .icon { width: 15px; height: 15px; }
-#math {
-  width: 100%;
-  justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: .93rem;
-  font-weight: 550;
-}
+#math { font-size: .93rem; font-weight: 550; }
 #math span { color: var(--muted); }
 #math:hover { color: var(--focus); }
 #settings { border-top: 1px solid var(--line); }
@@ -243,7 +235,6 @@ fieldset .options { padding-bottom: 0; }
   fieldset .options { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
   .scenario-bar { grid-template-columns: minmax(0,1fr) 82px auto; }
   .day .tooltip { max-width: 136px; }
-  .long .dayname span { display: none; }
   #hours.long label { font-size: .68rem; }
   #hours.long { grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); }
   .block { white-space: nowrap; }
@@ -266,15 +257,6 @@ fieldset .options { padding-bottom: 0; }
 #calculations, #calendar { overflow-wrap: anywhere; }
 
 .plot { position: relative; isolation: isolate; }
-.plot::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 29px;
-  z-index: -1;
-  background: repeating-linear-gradient(to top, #ffffff17 0 1px, transparent 1px 25%);
-  pointer-events: none;
-}
-.plot.rest::before { background: none; }
 .close:hover { background: #fff2; }
 #loading { color: var(--muted); padding: 4px 0 24px; }
 @media (max-width: 700px) {
@@ -282,4 +264,55 @@ fieldset .options { padding-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
+}
+
+.result-header { align-items: flex-start; flex-wrap: wrap; margin-top: 6px; padding: 9px 0 15px; border-top: 1px solid var(--line); }
+.result-header #math { width: auto; border: 0; min-height: 32px; padding: 4px 0; gap: 8px; }
+.result-header .outcome { margin: 0; gap: 4px 20px; }
+.comparison { margin-top: 5px; font-size: .79rem; color: var(--muted); }
+.graph-unit { margin-top: 15px; color: var(--muted); font-size: .75rem; }
+.schedule-graph { padding-bottom: 16px; }
+.schedule-graph .plot { margin-top: 12px; }
+.dayname { display: flex; justify-content: center; align-items: center; gap: 4px; }
+.deadline-label { font-size: .78rem; }
+.legend .key { flex-wrap: wrap; }
+.deadline-dot { width: 7px; height: 7px; background: var(--first); border-radius: 50%; }
+.deadline-dot.second-dot { background: var(--second); }
+.small-values { display: flex; justify-content: center; gap: 3px; min-height: 1.15em; font-size: .72rem; }
+.first-value { color: var(--first); }
+.second-value { color: var(--second); }
+.day[data-dismissed] .tooltip { display: none; }
+.rest-week { margin-top: 9px; color: var(--muted); font-size: .79rem; }
+#calculations td { white-space: nowrap; overflow-wrap: normal; font-variant-numeric: tabular-nums; }
+#deadline-hint, #probabilities { margin-top: 6px; }
+.field-error { color: #ffb7bd; }
+input[aria-invalid="true"] { border-color: #ffb7bd; }
+.schedule-graph .plot { margin-left: 22px; }
+.chart-scale {
+  position: absolute;
+  inset: 0 0 auto -22px;
+  height: clamp(150px, 22vh, 214px);
+  pointer-events: none;
+  z-index: -1;
+}
+.chart-scale span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-size: .67rem;
+  color: var(--muted);
+  line-height: 1;
+  transform: translateY(50%);
+}
+.chart-scale span::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 22px;
+  border-top: 1px solid #ffffff17;
+}
+@media (max-width: 380px) {
+  .chart-scale { height: 140px; }
+  .result-header #math { font-size: .83rem; }
+  .heading .primary { white-space: nowrap; }
+  .deadline-label { display: none; }
 }

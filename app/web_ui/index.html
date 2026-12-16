@@ -49,14 +49,17 @@
           <button data-criterion="worst_case" aria-pressed="false">Меньше риска</button>
         </div>
       </div>
-      <div id="calendar" aria-live="polite"></div>
+      <div id="calendar"></div>
+      <div class="line result-header">
+        <div id="result-summary" aria-live="polite"></div>
+        <button id="math" type="button" aria-haspopup="dialog" aria-controls="math-dialog" hidden>
+          Как рассчитан план <span aria-hidden="true">↗</span>
+        </button>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <button id="math" type="button" aria-haspopup="dialog" aria-controls="math-dialog" hidden>
-        Как рассчитан план <span aria-hidden="true">↗</span>
-      </button>
       <div class="line foot">
         <span id="source"></span>
         <div class="footer-actions">
@@ -64,6 +67,7 @@
             Документация
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
           </a>
+          <button id="reset-plan" class="plain" hidden>Вернуть пример</button>
           <button id="download" class="plain" hidden>
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
             Скачать JSON
@@ -97,6 +101,7 @@
         </div>
         <div class="subject-labels"><h3>Предметы</h3><span>Срок включительно</span></div>
         <div id="subjects"></div>
+        <p id="deadline-hint" class="hint">Срок первого предмета должен быть раньше второго. Чтобы продлить план, измените второй срок.</p>
         <div class="line hours-title"><h3>Часы по дням</h3><span id="total"></span></div>
         <div id="hours"></div>
         <details id="settings">
@@ -108,8 +113,8 @@
             <button type="button" id="add-scenario">+ Сценарий</button>
           </div>
           <p class="hint">Для каждого предмета укажите часы до половины максимального балла. Отдача показывает долю эффективного времени, например 0,8 при усталости.</p>
-          <div id="scenarios"></div>
           <p class="hint" id="probabilities"></p>
+          <div id="scenarios"></div>
           <h3>Расчёт</h3>
           <div class="options">
             <label>Метод<select id="method"><option value="both">Оба метода</option><option value="bellman">Беллман</option><option value="broken_lines">Ломаные</option></select></label>

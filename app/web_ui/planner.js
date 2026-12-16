@@ -12,6 +12,7 @@ let dayValues;
 let priority = 'expected';
 let pending = false;
 let revision = 0;
+const planStorageKey = 'daily-map-plan-v1';
 
 function el(tag, text, className) {
   const node = document.createElement(tag);
@@ -73,15 +74,23 @@ function subject(data, index) {
   name.setAttribute('aria-label', title);
   const deadline = el('select');
   deadline.name = 'deadline_day';
+  deadline.setAttribute('aria-describedby', 'deadline-hint');
+  deadline.addEventListener('change', updateDeadlineOptions);
   deadline.setAttribute('aria-label', 'Последний день подготовки, ' + title.toLowerCase());
   for (let day = 1 + index; day <= 30 + index; day++) {
     deadline.add(new Option('День ' + day, day));
   }
   deadline.value = data.deadline_day;
-  if (index === 1) deadline.onchange = () => resizeCalendar(Number(deadline.value));
+  if (index === 1) deadline.addEventListener('change', () => resizeCalendar(Number(deadline.value)));
   row.append(name, deadline);
   byId('subjects').append(row);
   byId('scores').append(field(title, 'max_score', data.max_score));
+}
+
+function updateDeadlineOptions() {
+  const [first, second] = byId('subjects').querySelectorAll('select');
+  for (const option of first.options) option.disabled = Number(option.value) >= Number(second.value);
+  for (const option of second.options) option.disabled = Number(option.value) <= Number(first.value);
 }
 
 function scenario(data) {
@@ -95,7 +104,11 @@ function scenario(data) {
     numberScenarios();
     markChanged();
   };
-  top.append(field('Название', 'name', data.name, 'text'), field('Вероятность', 'probability', data.probability), remove);
+  const probability = field('Вероятность', 'probability', data.probability);
+  const input = probability.querySelector('input');
+  input.max = 1;
+  input.setAttribute('aria-describedby', 'probabilities');
+  top.append(field('Название', 'name', data.name, 'text'), probability, remove);
   const row = el('div', undefined, 'options');
   row.append(
     field('Предмет 1, ч', 'first', data.half_score_hours[0]),
@@ -116,9 +129,23 @@ function numberScenarios() {
   updateProbabilities();
 }
 
-function updateProbabilities() {
-  const sum = [...form.querySelectorAll('[name=probability]')].reduce((s, input) => s + Number(input.value), 0);
-  byId('probabilities').textContent = 'Сумма вероятностей ' + number.format(sum) + ' из 1';
+function updateProbabilities(rejected = false) {
+  const inputs = [...form.querySelectorAll('[name=probability]')];
+  const sum = inputs.reduce((total, input) => total + Number(input.value), 0);
+  const entered = inputs.every(input => input.value !== '');
+  const invalid = rejected || (entered && Math.abs(sum - 1) > 1e-12);
+  for (const input of inputs) input.setAttribute('aria-invalid', String(invalid));
+  const status = byId('probabilities');
+  status.textContent = invalid
+    ? 'Сумма вероятностей ' + number.format(sum) + '. Нужно ровно 1.'
+    : 'Сумма вероятностей ' + number.format(sum) + ' из 1';
+  status.classList.toggle('field-error', invalid);
+  return invalid;
+}
+
+function showProbabilityError() {
+  byId('settings').open = true;
+  form.querySelector('[name=probability]').focus();
 }
 
 function fill(data, name) {
@@ -127,6 +154,7 @@ function fill(data, name) {
   for (const id of ['hours', 'subjects', 'scores', 'scenarios']) byId(id).replaceChildren();
   resizeCalendar(dayValues.length);
   data.subjects.forEach(subject);
+  updateDeadlineOptions();
   data.scenarios.forEach(scenario);
   numberScenarios();
   for (const key of ['method', 'criterion', 'tolerance']) byId(key).value = data[key];
@@ -149,6 +177,13 @@ function readForm() {
   }
   const scenarios = Array.from(byId('scenarios').children, row => {
     const values = Object.fromEntries([...row.querySelectorAll('input')].map(input => [input.name, input.value]));
+    if (Number(values.probability) <= 0) {
+      byId('settings').open = true;
+      const input = row.querySelector('[name=probability]');
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+      throw Error('Вероятность сценария должна быть больше нуля.');
+    }
     return {
       name: values.name.trim(),
       probability: Number(values.probability),
@@ -163,41 +198,89 @@ function readForm() {
   };
 }
 
-function drawSchedule(data, run) {
-  const graph = el('div', undefined, run.schedule.length > 9 ? 'long' : '');
+function preferredRun(data, criterion) {
+  const runs = data.runs.filter(run => run.criterion === criterion);
+  return runs.find(run => run.schedule) ?? runs[0];
+}
+
+function signedDelta(value) {
+  if (value === 0) return '0';
+  if (Math.abs(value) < 0.0005) return '≈0';
+  return (value > 0 ? '+' : '−') + score.format(Math.abs(value));
+}
+
+function drawSchedule(data, run, subjects) {
+  const graph = el('div', undefined, 'schedule-graph');
+  graph.append(el('p', 'Часы по дням · точки отмечают сроки', 'graph-unit'));
+  const deadlines = new Map(subjects.map((subject, index) => [subject.deadline_day, index]));
   const maximum = Math.max(1, ...data.daily_hours);
   for (let start = 0; start < run.schedule.length; start += 7) {
     const plot = el('div', undefined, 'plot');
     plot.style.setProperty('--days', Math.min(7, run.schedule.length));
     const week = run.schedule.slice(start, start + 7);
-    if (week.every(([first, second]) => first + second === 0)) plot.classList.add('rest');
+    if (week.every(([first, second]) => first + second === 0)) {
+      const firstDay = start + 1;
+      const lastDay = start + week.length;
+      const period = firstDay === lastDay ? 'День ' + firstDay : 'Дни ' + firstDay + '–' + lastDay;
+      const due = [...deadlines].filter(([day]) => day >= firstDay && day <= lastDay);
+      const note = due.map(([day, index]) => 'срок «' + data.subjects[index] + '» в день ' + day);
+      graph.append(el('p', [period, 'без занятий', ...note].join(' · '), 'rest-week'));
+      continue;
+    }
+    const scale = el('div', undefined, 'chart-scale');
+    scale.setAttribute('aria-hidden', 'true');
+    for (const tick of [...new Set([0, Math.round(maximum / 2), maximum])]) {
+      const mark = el('span', tick);
+      mark.style.bottom = 100 * tick / maximum + '%';
+      scale.append(mark);
+    }
+    plot.append(scale);
     week.forEach((hours, i) => {
-      const title = 'День ' + (start + i + 1);
+      const ordinal = start + i + 1;
+      const title = 'День ' + ordinal;
+      const deadline = deadlines.get(ordinal);
       const day = el('button', undefined, 'day');
       const column = el('div', undefined, 'column');
       const text = [];
+      const smallValues = el('div', undefined, 'small-values');
       hours.forEach((h, j) => {
         if (!h) return;
         const segment = el('div', h + ' ч', j ? 'block second' : 'block');
         segment.style.height = 100 * h / maximum + '%';
-        if (h / maximum < .12) segment.textContent = '';
+        if (h / maximum < .12) {
+          segment.textContent = '';
+          smallValues.append(el('span', h, j ? 'second-value' : 'first-value'));
+        }
         column.append(segment);
         text.push(data.subjects[j] + ' · ' + h + ' ч');
       });
       if (!text.length) {
         column.append(el('span', undefined, 'empty'));
-        text.push('Выходной');
+        text.push('Без занятий');
       }
       day.type = 'button';
+      if (deadline !== undefined) text.push('Срок: ' + data.subjects[deadline]);
       day.setAttribute('aria-label', title + '. ' + text.join(', '));
-      const caption = el('div', undefined, 'dayname');
-      caption.append(el('span', 'День '), String(start + i + 1));
-      day.append(column, caption, el('span', text.join('\n'), 'tooltip'));
-      day.onclick = () => day.toggleAttribute('data-show');
-      day.onkeydown = event => {
-        if (event.key === 'Escape') day.blur();
+      const caption = el('div', String(ordinal), 'dayname');
+      if (deadline !== undefined) {
+        caption.append(el('span', '', deadline === 1 ? 'deadline-dot second-dot' : 'deadline-dot'));
+      }
+      day.append(column, caption, smallValues, el('span', text.join('\n'), 'tooltip'));
+      day.onclick = () => {
+        day.removeAttribute('data-dismissed');
+        day.toggleAttribute('data-show');
       };
-      day.onblur = () => day.removeAttribute('data-show');
+      day.onkeydown = event => {
+        if (event.key === 'Escape') {
+          day.removeAttribute('data-show');
+          day.setAttribute('data-dismissed', '');
+        }
+      };
+      day.onblur = () => {
+        day.removeAttribute('data-show');
+        day.removeAttribute('data-dismissed');
+      };
+      day.onpointerleave = () => day.removeAttribute('data-dismissed');
       plot.append(day);
     });
     graph.append(plot);
@@ -245,7 +328,7 @@ function render() {
     button.setAttribute('aria-pressed', button.dataset.criterion === priority);
   }
   const runs = data.runs.filter(run => run.criterion === priority);
-  const main = runs.find(run => run.schedule) ?? runs[0];
+  const main = preferredRun(data, priority);
   const total = data.daily_hours.reduce((s, hours) => s + hours, 0);
   const days = quantity(data.daily_hours.length, { one: 'день', few: 'дня', many: 'дней' });
   const period = hoursText(total) + ' на ' + days;
@@ -254,12 +337,12 @@ function render() {
   const legend = el('div', undefined, 'legend');
   data.subjects.forEach((subject, i) => {
     const key = el('div', subject, 'key');
-    key.append(el('b', number.format(main.hours[i]) + ' ч'));
+    key.append(el('b', number.format(main.hours[i]) + ' ч'), el('span', '· до дня ' + request.subjects[i].deadline_day, 'deadline-label'));
     legend.append(key);
   });
   const calendar = byId('calendar');
   calendar.replaceChildren(legend);
-  if (main.schedule) calendar.append(drawSchedule(data, main));
+  if (main.schedule) calendar.append(drawSchedule(data, main, request.subjects));
   else calendar.append(el('p', 'Дробные часы по методу ломаных. Для календаря выберите Беллмана.', 'fractional'));
   const outcome = el('div', undefined, 'outcome');
   for (const [key, title] of [['expected', 'В среднем'], ['worst_case', 'В худшем случае']]) {
@@ -267,12 +350,24 @@ function render() {
     item.append(el('b', scoreText(main.scores[key])));
     outcome.append(item);
   }
-  calendar.append(outcome);
+  const summary = byId('result-summary');
+  summary.replaceChildren(outcome);
+  const average = preferredRun(data, 'expected');
+  const robust = preferredRun(data, 'worst_case');
+  if (average && robust) {
+    const expectedDelta = robust.scores.expected - average.scores.expected;
+    const worstDelta = robust.scores.worst_case - average.scores.worst_case;
+    summary.append(el('p', expectedDelta === 0 && worstDelta === 0
+      ? 'Обе стратегии дают одинаковые баллы.'
+      : 'При выборе «Меньше риска» ' + signedDelta(expectedDelta) + ' балла в среднем, ' +
+        signedDelta(worstDelta) + ' в худшем случае.', 'comparison'));
+  }
   if (main.bounds && !main.bounds.tolerance_reached) calendar.append(el('p', 'Точность пока не достигнута.', 'hint'));
   renderMath(runs, request);
   byId('source').textContent = titles[name] ?? 'Ваш план';
   byId('loading').hidden = true;
   byId('plan').hidden = byId('math').hidden = byId('download').hidden = false;
+  byId('reset-plan').hidden = name === 'week';
 }
 
 function markChanged() {
@@ -283,6 +378,7 @@ function markChanged() {
 
 function showError(error) {
   if (!editor.open) {
+    byId('loading').hidden = false;
     byId('loading').textContent = 'Ошибка загрузки. Обновите страницу, чтобы повторить.';
     return;
   }
@@ -293,6 +389,7 @@ function showError(error) {
 function setBusy(value) {
   pending = value;
   byId('submit').disabled = value;
+  byId('reset-plan').disabled = value;
   byId('submit').textContent = value ? 'Считаем…' : 'Рассчитать план';
   for (const preset of document.querySelectorAll('[data-example]')) preset.disabled = value;
 }
@@ -313,7 +410,13 @@ async function calculate(request, name) {
     const data = await response.json();
     if (revision !== sentRevision) return;
     if (!response.ok) {
+      if (!editor.open) throw Object.assign(Error(data.error), { status: response.status });
       byId('settings').open = true;
+      if (data.error === 'scenarios: сумма вероятностей должна равняться 1.') {
+        updateProbabilities(true);
+        showProbabilityError();
+        return;
+      }
       const message = data.error
         .replace(/^scenarios: (.)/, (_, initial) => initial.toUpperCase())
         .replace(/^scenarios\[(\d+)\]\.([a-z_]+)(?:\[(\d+)\])?: (.*)/, (_, index, key, subjectIndex, reason) => {
@@ -327,6 +430,7 @@ async function calculate(request, name) {
     }
     current = { request, data, name };
     render();
+    savePlan();
     byId('edit').disabled = false;
     if (editor.open) editor.close();
   } finally {
@@ -391,6 +495,10 @@ form.addEventListener('invalid', event => {
 form.onsubmit = async event => {
   event.preventDefault();
   if (pending) return;
+  if (updateProbabilities()) {
+    showProbabilityError();
+    return;
+  }
   try {
     await calculate(readForm(), draftName);
   } catch (error) {
@@ -416,6 +524,7 @@ for (const button of document.querySelectorAll('[data-criterion]')) {
   button.onclick = () => {
     priority = button.dataset.criterion;
     render();
+    savePlan();
   };
 }
 byId('add-scenario').onclick = () => {
@@ -432,4 +541,48 @@ byId('download').onclick = () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
-example('week').then(data => calculate(data, 'week')).catch(showError);
+function savePlan() {
+  const { request, name } = current;
+  try {
+    localStorage.setItem(planStorageKey, JSON.stringify({ request, name, priority }));
+  } catch {
+    // Restricting browser storage does not prevent working with the current plan.
+  }
+}
+
+async function startPlanner() {
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem(planStorageKey));
+  } catch {
+    // Invalid or unavailable storage falls back to the example.
+  }
+
+  if (saved?.request) {
+    priority = saved.priority === 'worst_case' ? 'worst_case' : 'expected';
+    try {
+      await calculate(saved.request, saved.name);
+      return;
+    } catch (error) {
+      if (error.status !== 400) throw error;
+      priority = 'expected';
+    }
+  }
+  await calculate(await example('week'), 'week');
+}
+
+byId('reset-plan').onclick = async () => {
+  if (pending) return;
+  setBusy(true);
+  try {
+    const request = await example('week');
+    priority = 'expected';
+    await calculate(request, 'week');
+  } catch (error) {
+    showError(error);
+  } finally {
+    setBusy(false);
+  }
+};
+
+startPlanner().catch(showError);
