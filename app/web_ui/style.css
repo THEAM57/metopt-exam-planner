@@ -49,9 +49,9 @@ body:has(dialog[open]) { overflow: hidden; }
   backdrop-filter: blur(20px);
 }
 .masthead { position: relative; z-index: 3; border-bottom: 1px solid var(--line); }
-.masthead-inner { min-height: 58px; }
+.masthead-inner { min-height: 64px; }
 .site-footer { margin-top: auto; border-top: 1px solid var(--line); }
-.brand { gap: 11px; font-size: 1.15rem; font-weight: 680; letter-spacing: -.035em; white-space: nowrap; }
+.brand { gap: 12px; font-size: 1.35rem; font-weight: 680; letter-spacing: -.035em; white-space: nowrap; }
 .brand img { display: block; flex-shrink: 0; }
 .header-actions { display: flex; align-items: center; gap: 10px; }
 a, .plain, .quiet { font-weight: 530; text-decoration: none; color: var(--muted); font-size: .87rem; gap: 6px; }
@@ -154,15 +154,37 @@ summary { display: flex; align-items: center; justify-content: space-between; pa
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; height: 7px; width: 7px; border-right: 1.8px solid; border-bottom: 1.8px solid; transform: rotate(45deg); margin: 0 5px 4px; }
 details[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
-#math-dialog { width: min(660px, 100% - 24px); }
-#math-dialog .dialog-head { border-bottom: 1px solid var(--line); }
-#calculations { padding-block: 16px 24px; font-size: .9rem; overscroll-behavior: contain; }
+#math-dialog { width: min(700px, 100% - 24px); overflow: hidden; }
+#math-dialog form { max-height: min(88dvh, 860px, 100dvh - 40px); }
+#math-dialog .dialog-head { flex: none; border-bottom: 1px solid var(--line); }
+#calculations { min-height: 0; padding-block: 16px 20px; font-size: .9rem; overscroll-behavior: contain; }
 #calculations:focus-visible { outline-offset: -3px; }
-#calculations h3 { margin: 18px 0 5px; }
-#calculations p { color: var(--muted); margin-bottom: 7px; }
-table { width: 100%; border-collapse: collapse; }
-td, th { text-align: left; font-weight: 400; padding: 6px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-td { text-align: right; padding-left: 10px; }
+.math-goal { display: flex; flex-wrap: wrap; column-gap: 9px; margin-bottom: 14px; }
+.math-goal span, .method-card p, .scenario-note, .method-technical p { color: var(--muted); }
+.math-goal strong { font-weight: 600; }
+.method-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.method-card { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #10141760; }
+.method-card p { margin-top: 2px; font-size: .78rem; }
+.method-hours { display: grid; gap: 6px; margin: 10px 0 0; }
+.method-hours div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; }
+.method-hours dt { font-size: .8rem; }
+.method-hours dd { margin: 0; white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; }
+.scenario-results { width: 100%; margin-top: 17px; border-collapse: collapse; }
+.scenario-results caption { padding-bottom: 5px; text-align: left; font-weight: 650; font-size: 1rem; }
+.scenario-results th, .scenario-results td { padding: 7px 0; border-bottom: 1px solid var(--line); text-align: left; }
+.scenario-results th { font-weight: 450; }
+.scenario-results thead th { font-size: .77rem; color: var(--muted); }
+.scenario-results th[scope="row"] { padding-right: 7px; }
+.scenario-results th:not(:first-child), .scenario-results td { padding-left: 7px; text-align: right; white-space: nowrap; }
+.scenario-results td { font-variant-numeric: tabular-nums; }
+.worst-score { display: inline-block; padding: 1px 5px; margin-right: -5px; border-radius: 4px; background: #ffffff19; font-weight: 650; }
+.scenario-note { margin-top: 6px; font-size: .75rem; }
+.method-details { margin-top: 13px; border-top: 1px solid var(--line); }
+.method-details summary { padding-block: 12px; }
+.method-technical { display: grid; gap: 10px; }
+.method-technical h3 { font-size: .86rem; }
+.method-technical p { margin-top: 3px; font-size: .83rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 dialog { width: min(590px, 100% - 24px); padding: 0; border: none; border-radius: 22px; background: #252a2eee; color: inherit; border: 1px solid var(--line); backdrop-filter: blur(25px); box-shadow: 0 24px 88px #0009; }
 dialog::backdrop { background: #080b11a6; backdrop-filter: blur(4px); }
 form { display: flex; flex-direction: column; max-height: min(88dvh, 860px); }
@@ -201,11 +223,11 @@ fieldset .options { padding-bottom: 0; }
 @media (max-width: 700px) {
   .wrap { width: calc(100% - 24px); }
   .workspace { border-radius: 19px; }
-  .masthead-inner { min-height: 50px; }
+  .masthead-inner { min-height: 56px; }
   .header-actions { gap: 2px; }
   .quiet { padding-inline: 8px; }
-  .brand { gap: 7px; }
-  .brand img { width: 27px; height: 27px; }
+  .brand { gap: 9px; font-size: 1.2rem; }
+  .brand img { width: 34px; height: 34px; }
   main { margin-block: 15px; padding: 16px 12px 14px; }
   .heading { margin: 0 0 15px; }
   .scene-panel { right: 0; }
@@ -240,6 +262,10 @@ fieldset .options { padding-bottom: 0; }
   .block { white-space: nowrap; }
 }
 @media (max-width: 380px) {
+  .scenario-results { font-size: .82rem; }
+  .scenario-results thead th { font-size: .72rem; }
+  .scenario-results th[scope="row"] { padding-right: 4px; }
+  .scenario-results th:not(:first-child), .scenario-results td { padding-left: 4px; }
   .subject { grid-template-columns: minmax(0, 1fr) 85px; }
   .subject input, .subject select { font-size: .81rem; }
   .heading .icon { display: none; }
@@ -283,7 +309,6 @@ fieldset .options { padding-bottom: 0; }
 .second-value { color: var(--second); }
 .day[data-dismissed] .tooltip { display: none; }
 .rest-week { margin-top: 9px; color: var(--muted); font-size: .79rem; }
-#calculations td { white-space: nowrap; overflow-wrap: normal; font-variant-numeric: tabular-nums; }
 #deadline-hint, #probabilities { margin-top: 6px; }
 .field-error { color: #ffb7bd; }
 input[aria-invalid="true"] { border-color: #ffb7bd; }

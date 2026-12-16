@@ -3,6 +3,8 @@ const form = byId('planner');
 const editor = byId('editor');
 const number = new Intl.NumberFormat('ru', { maximumFractionDigits: 5 });
 const score = new Intl.NumberFormat('ru', { maximumFractionDigits: 3 });
+const comparisonScore = new Intl.NumberFormat('ru', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const shortHours = new Intl.NumberFormat('ru', { maximumFractionDigits: 2 });
 const scorePlural = new Intl.PluralRules('ru', { maximumFractionDigits: 3 });
 const plural = new Intl.PluralRules('ru');
 const titles = { week: 'Пример на неделю', 'two-day': 'Пример на два дня' };
@@ -288,36 +290,77 @@ function drawSchedule(data, run, subjects) {
   return graph;
 }
 
+function scenarioTable(runs, request) {
+  const table = el('table', undefined, 'scenario-results');
+  table.append(el('caption', 'Баллы по сценариям'));
+  const headings = table.createTHead().insertRow();
+  for (const title of ['Сценарий', ...runs.map(run => run.schedule ? 'Беллман' : 'Ломаные')]) {
+    const heading = el('th', title);
+    heading.scope = 'col';
+    headings.append(heading);
+  }
+
+  const rows = table.createTBody();
+  for (const { name } of request.scenarios) {
+    const row = rows.insertRow();
+    const label = el('th', name);
+    label.scope = 'row';
+    row.append(label);
+    for (const run of runs) {
+      const value = run.scores.by_scenario[name];
+      const cell = el('td');
+      const worst = request.scenarios.length > 1 && value === run.scores.worst_case;
+      cell.append(el('span', comparisonScore.format(value), worst ? 'worst-score' : ''));
+      if (worst) cell.append(el('span', ' — минимум по методу', 'visually-hidden'));
+      row.append(cell);
+    }
+  }
+  return table;
+}
+
 function renderMath(runs, request) {
   const box = byId('calculations');
-  const expected = priority === 'expected';
-  box.replaceChildren(el('p', expected
-    ? 'Максимизируем среднюю сумму баллов с учётом вероятности каждого сценария.'
-    : 'Выбираем план с самой высокой суммой баллов в худшем из заданных сценариев.'));
+  const goal = el('p', undefined, 'math-goal');
+  goal.append(el('span', 'Цель'), el('strong', priority === 'expected' ? 'Выше средний балл' : 'Меньше риска'));
+  const cards = el('div', undefined, 'method-cards');
+  const details = el('details', undefined, 'method-details');
+  details.append(el('summary', 'Подробнее о методах'));
+  const technical = el('div', undefined, 'method-technical');
+  details.append(technical);
+
   for (const run of runs) {
     const integer = Boolean(run.schedule);
-    const heading = integer ? 'Беллман · целые часы' : 'Метод ломаных · дробные часы';
-    box.append(el('h3', heading));
-    const allocations = run.hours.map((h, i) => request.subjects[i].name + ' — ' + number.format(h) + ' ч');
-    box.append(el('p', allocations.join(', ') + '.'));
+    const method = integer ? 'Беллман' : 'Метод ломаных';
+    const card = el('section', undefined, 'method-card');
+    const hours = el('dl', undefined, 'method-hours');
+    run.hours.forEach((value, i) => {
+      const row = el('div', undefined, i === 0 ? 'first-value' : 'second-value');
+      row.append(el('dt', request.subjects[i].name), el('dd', shortHours.format(value) + ' ч'));
+      hours.append(row);
+    });
+    card.append(el('h3', method), el('p', integer ? 'План по дням' : 'Оценка с дробными часами'), hours);
+    cards.append(card);
+
+    const facts = el('section');
+    facts.append(el('h3', method));
     if (integer) {
-      box.append(el('p', 'Состояния от начала до последнего дня: ' + run.log.states_by_day.join(' → ') + '.'));
+      facts.append(el('p', 'Число состояний по дням — ' + run.log.states_by_day.join(' → ') + '.'));
     } else {
-      const b = run.bounds;
-      box.append(el('p', 'Максимум от ' + number.format(b.lower) + ' до ' + number.format(b.upper) +
-        ' балла. Вычислений: ' + run.log.evaluations + '. ' +
-        (b.tolerance_reached ? 'Точность достигнута.' : 'Точность не достигнута.')));
+      const { lower, upper, tolerance_reached: reached } = run.bounds;
+      const allocations = run.hours.map((value, i) => request.subjects[i].name + ' — ' + number.format(value) + ' ч');
+      facts.append(el('p', allocations.join(', ') + '.'));
+      facts.append(el('p', 'Интервал максимума — от ' + number.format(lower) + ' до ' + number.format(upper) + ' балла.'));
+      facts.append(el('p', 'Число вычислений — ' + run.log.evaluations + '. ' +
+        (reached ? 'Точность достигнута.' : 'Точность не достигнута.')));
     }
-    const table = el('table');
-    table.setAttribute('aria-label', heading + ', баллы по сценариям');
-    for (const [name, value] of Object.entries(run.scores.by_scenario)) {
-      const row = table.insertRow();
-      const label = el('th', name);
-      label.scope = 'row';
-      row.append(label, el('td', number.format(value)));
-    }
-    box.append(table);
+    technical.append(facts);
   }
+
+  box.replaceChildren(goal, cards, scenarioTable(runs, request));
+  if (request.scenarios.length > 1) {
+    box.append(el('p', 'Выделен минимальный балл в каждом столбце.', 'scenario-note'));
+  }
+  box.append(details);
 }
 
 function render() {
