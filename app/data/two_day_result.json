@@ -49,32 +49,32 @@
           3,
           3
         ],
-        "elapsed_seconds": 9.824999142438173e-05
+        "elapsed_seconds": 0.00010562501847743988
       }
     },
     {
       "method": "broken_lines",
       "criterion": "expected",
       "hours": [
-        1.5274165966636317,
-        1.4725834033363683
+        1.5276728476850332,
+        1.4723271523149668
       ],
       "scores": {
         "by_scenario": {
-          "Сценарий 1": 9.335857877344344,
-          "Сценарий 2": 7.614303642644054
+          "Сценарий 1": 9.335874669778883,
+          "Сценарий 2": 7.614253635994169
         },
-        "expected": 8.905469318669272,
-        "worst_case": 7.614303642644054
+        "expected": 8.905469411332705,
+        "worst_case": 7.614253635994169
       },
-      "objective": 8.905469318669272,
+      "objective": 8.905469411332705,
       "bounds": {
-        "lower": 8.905469318669272,
-        "upper": 8.915417321655232,
-        "gap": 0.009948002985959728,
+        "lower": 8.905469411332705,
+        "upper": 8.915201831411943,
+        "gap": 0.009732420079237823,
         "tolerance": 0.01,
         "tolerance_reached": true,
-        "gain_over_bellman_at_most": 0.20708398832189803
+        "gain_over_bellman_at_most": 0.2068684980786098
       },
       "log": {
         "checks": {
@@ -84,10 +84,10 @@
           "bounds_ordered": true,
           "covers_bellman": true
         },
-        "iterations": 287,
-        "evaluations": 289,
+        "iterations": 199,
+        "evaluations": 201,
         "termination": "tolerance",
-        "elapsed_seconds": 0.014360250090248883
+        "elapsed_seconds": 0.009188792086206377
       }
     },
     {
@@ -131,32 +131,32 @@
           3,
           3
         ],
-        "elapsed_seconds": 8.029199671000242e-05
+        "elapsed_seconds": 7.687509059906006e-05
       }
     },
     {
       "method": "broken_lines",
       "criterion": "worst_case",
       "hours": [
-        1.4039173494111183,
-        1.5960826505888817
+        1.4048016071829768,
+        1.5951983928170232
       ],
       "scores": {
         "by_scenario": {
-          "Сценарий 1": 9.312825442364241,
-          "Сценарий 2": 7.626275621845625
+          "Сценарий 1": 9.313098996973713,
+          "Сценарий 2": 7.626275238491768
         },
-        "expected": 8.891187987234588,
-        "worst_case": 7.626275621845625
+        "expected": 8.891393057353227,
+        "worst_case": 7.626275238491768
       },
-      "objective": 7.626275621845625,
+      "objective": 7.626275238491768,
       "bounds": {
-        "lower": 7.626275621845625,
-        "upper": 7.636235996538071,
-        "gap": 0.009960374692445545,
+        "lower": 7.626275238491768,
+        "upper": 7.635880495909445,
+        "gap": 0.009605257417677102,
         "tolerance": 0.01,
         "tolerance_reached": true,
-        "gain_over_bellman_at_most": 0.13623599653807106
+        "gain_over_bellman_at_most": 0.13588049590944543
       },
       "log": {
         "checks": {
@@ -166,10 +166,10 @@
           "bounds_ordered": true,
           "covers_bellman": true
         },
-        "iterations": 323,
-        "evaluations": 325,
+        "iterations": 215,
+        "evaluations": 217,
         "termination": "tolerance",
-        "elapsed_seconds": 0.011775291990488768
+        "elapsed_seconds": 0.008528374950401485
       }
     }
   ]

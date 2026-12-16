@@ -52,7 +52,7 @@ def bellman(problem, criterion):
     }
 
 
-def maximize_lipschitz(function, end, slope, tolerance):
+def maximize_lipschitz(function, end, slope, tolerance, *, on_step=None, max_evaluations=None):
     best_point = Fraction(0)
     left_value = lower = function(best_point)
     evaluations = 1
@@ -74,8 +74,12 @@ def maximize_lipschitz(function, end, slope, tolerance):
     while True:
         negative_height, left, right, left_value, right_value = heappop(intervals)
         upper = -negative_height
+        if on_step is not None:
+            on_step(evaluations, lower, upper)
         if upper - lower <= tolerance:
             return best_point, lower, upper, evaluations, 'tolerance'
+        if max_evaluations is not None and evaluations >= max_evaluations:
+            return best_point, lower, upper, evaluations, 'evaluation_limit'
 
         vertex = (left + right) / 2 + (right_value - left_value) / (2 * slope)
         point = Fraction(float(vertex))
@@ -90,16 +94,29 @@ def maximize_lipschitz(function, end, slope, tolerance):
         add_interval(point, right, value, right_value)
 
 
-def broken_lines(problem, criterion, tolerance):
+def lipschitz_bound(problem):
+    total, end = problem.total_hours, problem.early_hours
+    w1, w2 = (subject.max_score for subject in problem.subjects)
+    slopes = []
+    for scenario in problem.scenarios:
+        k1, k2 = scenario.effective_half_score_hours
+        for u in (0, end):
+            derivative = w1 * k1 / (u + k1)**2 - w2 * k2 / (total - u + k2)**2
+            slopes.append(abs(derivative))
+    return max(slopes)
+
+
+def broken_lines(problem, criterion, tolerance, *, max_evaluations=None):
     total, end = problem.total_hours, Fraction(problem.early_hours)
     first_weight, second_weight = (subject.max_score for subject in problem.subjects)
-    scenario_parameters = (scenario.half_score_hours for scenario in problem.scenarios)
-    slope = max(first_weight / k1 + second_weight / k2 for k1, k2 in scenario_parameters)
+    slope = lipschitz_bound(problem)
 
     def objective(first):
         return problem.scores(first, total - first).value(criterion)
 
-    first, lower, upper, evaluations, termination = maximize_lipschitz(objective, end, slope, tolerance)
+    first, lower, upper, evaluations, termination = maximize_lipschitz(
+        objective, end, slope, tolerance, max_evaluations=max_evaluations,
+    )
     second = total - first
     scores = problem.scores(first, second)
     checks = {
@@ -113,7 +130,7 @@ def broken_lines(problem, criterion, tolerance):
 
     upper = min(upper, first_weight + second_weight)
     gap = upper - lower
-    if termination == 'numerical_precision' and gap <= tolerance:
+    if termination in ('numerical_precision', 'evaluation_limit') and gap <= tolerance:
         termination = 'tolerance'
     return {
         'hours': (first, second),
@@ -135,7 +152,7 @@ def broken_lines(problem, criterion, tolerance):
     }
 
 
-def solve(problem, method, criterion, tolerance=Fraction(1, 100)):
+def solve(problem, method, criterion, tolerance=Fraction(1, 100), *, max_evaluations=None):
     if criterion not in ('expected', 'worst_case'):
         raise ValueError(f'Неизвестный критерий расчёта: {criterion}.')
 
@@ -145,7 +162,7 @@ def solve(problem, method, criterion, tolerance=Fraction(1, 100)):
     elif method == 'broken_lines':
         if tolerance <= 0:
             raise ValueError('Точность должна быть положительной.')
-        result = broken_lines(problem, criterion, tolerance)
+        result = broken_lines(problem, criterion, tolerance, max_evaluations=max_evaluations)
     else:
         raise ValueError(f'Неизвестный метод расчёта: {method}.')
 

@@ -1,0 +1,235 @@
+{
+  "subjects": [
+    "Методы оптимизации",
+    "Теория вероятностей"
+  ],
+  "daily_hours": [
+    3,
+    0,
+    2,
+    1,
+    3,
+    2,
+    1
+  ],
+  "runs": [
+    {
+      "method": "bellman",
+      "criterion": "expected",
+      "hours": [
+        5,
+        7
+      ],
+      "schedule": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "scores": {
+        "by_scenario": {
+          "Сложнее теория вероятностей": 15.333333333333334,
+          "Сложнее методы оптимизации": 14.027777777777779,
+          "Усталость перед экзаменами": 13.082706766917294
+        },
+        "expected": 14.669350459482038,
+        "worst_case": 13.082706766917294
+      },
+      "objective": 14.669350459482038,
+      "log": {
+        "checks": {
+          "day_limits": true,
+          "deadlines": true,
+          "integer_nonnegative_hours": true,
+          "matches_final_state": true,
+          "objective_matches_state": true
+        },
+        "iterations": 7,
+        "transitions": 53,
+        "states_by_day": [
+          1,
+          4,
+          4,
+          6,
+          7,
+          7,
+          7,
+          7
+        ],
+        "elapsed_seconds": 0.00041808304376900196
+      }
+    },
+    {
+      "method": "broken_lines",
+      "criterion": "expected",
+      "hours": [
+        5.477446357270598,
+        6.522553642729402
+      ],
+      "scores": {
+        "by_scenario": {
+          "Сложнее теория вероятностей": 15.305766297073324,
+          "Сложнее методы оптимизации": 14.114484011157362,
+          "Усталость перед экзаменами": 13.165202885580358
+        },
+        "expected": 14.686861213870388,
+        "worst_case": 13.165202885580358
+      },
+      "objective": 14.686861213870388,
+      "bounds": {
+        "lower": 14.686861213870388,
+        "upper": 14.696846214633094,
+        "gap": 0.009985000762704995,
+        "tolerance": 0.01,
+        "tolerance_reached": true,
+        "gain_over_bellman_at_most": 0.0274957551510559
+      },
+      "log": {
+        "checks": {
+          "early_capacity": true,
+          "total_hours": true,
+          "objective_matches_lower_bound": true,
+          "bounds_ordered": true,
+          "covers_bellman": true
+        },
+        "iterations": 657,
+        "evaluations": 659,
+        "termination": "tolerance",
+        "elapsed_seconds": 0.04851012502331287
+      }
+    },
+    {
+      "method": "bellman",
+      "criterion": "worst_case",
+      "hours": [
+        6,
+        6
+      ],
+      "schedule": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "scores": {
+        "by_scenario": {
+          "Сложнее теория вероятностей": 15.238095238095237,
+          "Сложнее методы оптимизации": 14.166666666666666,
+          "Усталость перед экзаменами": 13.212669683257918
+        },
+        "expected": 14.666424262012498,
+        "worst_case": 13.212669683257918
+      },
+      "objective": 13.212669683257918,
+      "log": {
+        "checks": {
+          "day_limits": true,
+          "deadlines": true,
+          "integer_nonnegative_hours": true,
+          "matches_final_state": true,
+          "objective_matches_state": true
+        },
+        "iterations": 7,
+        "transitions": 53,
+        "states_by_day": [
+          1,
+          4,
+          4,
+          6,
+          7,
+          7,
+          7,
+          7
+        ],
+        "elapsed_seconds": 0.00019695900846272707
+      }
+    },
+    {
+      "method": "broken_lines",
+      "criterion": "worst_case",
+      "hours": [
+        6.0,
+        6.0
+      ],
+      "scores": {
+        "by_scenario": {
+          "Сложнее теория вероятностей": 15.238095238095237,
+          "Сложнее методы оптимизации": 14.166666666666666,
+          "Усталость перед экзаменами": 13.212669683257918
+        },
+        "expected": 14.666424262012498,
+        "worst_case": 13.212669683257918
+      },
+      "objective": 13.212669683257918,
+      "bounds": {
+        "lower": 13.212669683257918,
+        "upper": 13.222634310911545,
+        "gap": 0.009964627653626865,
+        "tolerance": 0.01,
+        "tolerance_reached": true,
+        "gain_over_bellman_at_most": 0.009964627653626865
+      },
+      "log": {
+        "checks": {
+          "early_capacity": true,
+          "total_hours": true,
+          "objective_matches_lower_bound": true,
+          "bounds_ordered": true,
+          "covers_bellman": true
+        },
+        "iterations": 249,
+        "evaluations": 251,
+        "termination": "tolerance",
+        "elapsed_seconds": 0.010967916925437748
+      }
+    }
+  ]
+}

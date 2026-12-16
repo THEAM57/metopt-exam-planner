@@ -14,6 +14,11 @@ class Scenario:
     name: str
     probability: Fraction
     half_score_hours: tuple[Fraction, Fraction]
+    focus_factor: Fraction = Fraction(1)
+
+    @property
+    def effective_half_score_hours(self):
+        return tuple(hours / self.focus_factor for hours in self.half_score_hours)
 
 
 @dataclass(frozen=True)
@@ -45,7 +50,7 @@ class Problem:
         by_scenario = {}
         expected = Fraction(0)
         for scenario in self.scenarios:
-            k1, k2 = scenario.half_score_hours
+            k1, k2 = scenario.effective_half_score_hours
             score = first_weight * first / (first + k1) + second_weight * second / (second + k2)
             by_scenario[scenario.name] = score
             expected += scenario.probability * score

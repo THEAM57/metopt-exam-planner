@@ -71,8 +71,9 @@ def parse_request(data):
     if not isinstance(daily_hours, list) or len(daily_hours) < 2:
         raise ValueError('daily_hours: ожидается массив минимум из двух дневных лимитов.')
     daily_hours = tuple(integer(hours, f'daily_hours[{index}]', 0) for index, hours in enumerate(daily_hours))
-    if not finite(sum(daily_hours)):
-        raise ValueError('daily_hours: суммарное время слишком велико для численного расчёта.')
+    for index, hours in enumerate(daily_hours):
+        if hours > 24:
+            raise ValueError(f'daily_hours[{index}]: в сутках не может быть больше 24 часов подготовки.')
 
     if not isinstance(data['subjects'], list) or len(data['subjects']) != 2:
         raise ValueError('subjects: требуется ровно два предмета.')
@@ -98,14 +99,18 @@ def parse_request(data):
     scenarios = []
     for index, scenario in enumerate(data['scenarios']):
         path = f'scenarios[{index}]'
-        fields(scenario, path, ('name', 'probability', 'half_score_hours'))
+        fields(scenario, path, ('name', 'probability', 'half_score_hours'), ('focus_factor',))
         parameters = scenario['half_score_hours']
         if not isinstance(parameters, list) or len(parameters) != 2:
             raise ValueError(f'{path}.half_score_hours: ожидается по одному числу на предмет.')
+        focus = positive(scenario.get('focus_factor', 1), f'{path}.focus_factor')
+        if focus > 1:
+            raise ValueError(f'{path}.focus_factor: коэффициент должен быть не больше 1.')
         scenarios.append(Scenario(
             name(scenario['name'], f'{path}.name'),
             positive(scenario['probability'], f'{path}.probability'),
             tuple(positive(hours, f'{path}.half_score_hours[{i}]') for i, hours in enumerate(parameters)),
+            focus,
         ))
     if len({scenario.name for scenario in scenarios}) != len(scenarios):
         raise ValueError('scenarios: названия сценариев должны различаться.')
@@ -122,13 +127,16 @@ def invalid_constant(token):
     raise ValueError(f'Число {token} недопустимо в JSON.')
 
 
-def read_request(path):
+def decode_request(source):
     try:
-        with path.open(encoding='utf-8-sig') as source:
-            data = json.load(source, parse_float=Decimal, parse_constant=invalid_constant)
+        data = json.loads(source, parse_float=Decimal, parse_constant=invalid_constant)
     except json.JSONDecodeError as error:
         raise ValueError(f'Некорректный JSON, строка {error.lineno}, столбец {error.colno}.') from error
     return parse_request(data)
+
+
+def read_request(path):
+    return decode_request(path.read_text(encoding='utf-8-sig'))
 
 
 def json_number(value):
