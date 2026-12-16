@@ -3,60 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>План подготовки к экзаменам · МетОпт</title>
+  <meta name="theme-color" content="#f6f7fb">
+  <title>План подготовки · МетОпт</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/planner.js" defer></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="wrap mast-inner">
-      <a class="brand" href="/">Мет<span>Опт</span></a>
-      <a href="https://github.com/THEAM57/metopt-exam-planner">Код и документация ↗</a>
+  <header>
+    <div class="wrap line">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect x="1" y="6" width="8" height="23" rx="2" fill="#5347ce"/>
+          <rect x="11" y="2" width="8" height="27" rx="2" fill="#776bf5"/>
+          <rect x="20" y="8" width="7" height="22" rx="2" transform="rotate(-13 20 8)" fill="#f3a05a"/>
+          <path d="M3 11h4m6 11h4m-4 3h4" stroke="white" stroke-width="1.5"/>
+        </svg>
+        МетОпт
+      </div>
+      <a href="https://github.com/THEAM57/metopt-exam-planner" target="_blank" rel="noopener">Документация
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+      </a>
     </div>
   </header>
   <main class="wrap">
-    <section class="intro">
-      <h1>План подготовки<br>к экзаменам</h1>
-      <p>Распределите часы между двумя предметами и сравните планы по ожидаемому результату и баллам в худшем сценарии.</p>
+    <div class="line heading">
+      <h1>План подготовки</h1>
+      <button id="edit" class="primary" disabled>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 12-12a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
+        Изменить план
+      </button>
+    </div>
+    <p id="loading" role="status">Загружаем расписание…</p>
+    <section id="plan" hidden aria-label="Расписание подготовки">
+      <div class="line toolbar">
+        <h2 id="period"></h2>
+        <div id="priorities" role="group" aria-label="Что важнее">
+          <button data-criterion="expected" aria-pressed="true">Выше средний балл</button>
+          <button data-criterion="worst_case" aria-pressed="false">Меньше риска</button>
+        </div>
+      </div>
+      <div id="calendar" aria-live="polite"></div>
+      <details id="math">
+        <summary>Как рассчитан план</summary>
+        <div id="calculations"></div>
+      </details>
     </section>
-    <div class="workspace">
-      <form id="planner" class="panel">
-        <div class="section-top">
-          <h2>Исходные данные</h2>
-          <div class="examples" aria-label="Примеры">
-            <button type="button" class="secondary" data-example="week">Неделя</button>
-            <button type="button" class="secondary" data-example="two-day">Два дня</button>
-          </div>
-        </div>
-        <label for="hours">Доступные часы по дням</label>
-        <input id="hours" required aria-describedby="hours-hint" autocomplete="off">
-        <p id="hours-hint" class="hint">От 0 до 24 на день. Перечислите через запятую, начиная с первого дня.</p>
-        <h3>Предметы</h3>
-        <div id="subjects"></div>
-        <div class="section-top scenario-head">
-          <h3>Сценарии</h3>
-          <button type="button" class="secondary" id="add-scenario">+ Сценарий</button>
-        </div>
-        <p class="hint">Сложность задаётся часами до половины шкалы. Вероятности в сумме дают 1, коэффициент отдачи больше 0 и не выше 1.</p>
-        <div id="scenarios"></div>
-        <div class="triplet options">
-          <label>Метод<select id="method"><option value="both">Оба метода</option><option value="bellman">Беллман</option><option value="broken_lines">Ломаные</option></select></label>
-          <label>Критерий<select id="criterion"><option value="both">Оба критерия</option><option value="expected">Ожидание</option><option value="worst_case">Худший случай</option></select></label>
-          <label>Точность, баллы<input id="tolerance" type="number" step="any" value="0.01" required></label>
-        </div>
-        <button id="submit" class="primary">Рассчитать план <span aria-hidden="true">→</span></button>
-        <p id="status" role="status" class="hint"></p>
-        <p id="error" role="alert" hidden></p>
-      </form>
-      <section id="results" class="panel result" aria-labelledby="results-title">
-        <div class="section-top">
-          <h2 id="results-title">Результаты</h2>
-          <button id="download" type="button" class="secondary" disabled>Скачать JSON</button>
-        </div>
-        <p id="previous" class="hint" hidden>Показан предыдущий расчёт.</p>
-        <div id="output" aria-live="polite"><p class="hint">Загружаем недельный пример…</p></div>
-      </section>
+    <div class="line foot" id="foot" hidden>
+      <span id="source"></span>
+      <button id="download" class="plain">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        Скачать JSON
+      </button>
     </div>
   </main>
+  <dialog id="editor" aria-labelledby="edit-title">
+    <form id="planner">
+      <div class="line dialog-head">
+        <h2 id="edit-title">Изменить план</h2>
+        <button type="button" class="close" id="cancel" aria-label="Закрыть">×</button>
+      </div>
+      <div class="body">
+        <div class="line presets">
+          <span>Загрузить пример</span>
+          <div>
+            <button type="button" data-example="two-day">Два дня</button>
+            <button type="button" data-example="week">Неделя</button>
+          </div>
+        </div>
+        <div class="subject-labels"><h3>Предметы</h3><span>Срок включительно</span></div>
+        <div id="subjects"></div>
+        <div class="line hours-title"><h3>Часы по дням</h3><span id="total"></span></div>
+        <div id="hours"></div>
+        <details id="settings">
+          <summary>Дополнительные настройки</summary>
+          <h3>Максимальные баллы</h3>
+          <div id="scores" class="pair"></div>
+          <div class="line scenario-head">
+            <h3>Сценарии</h3>
+            <button type="button" id="add-scenario">+ Сценарий</button>
+          </div>
+          <p class="hint">Для каждого предмета укажите часы до половины максимального балла. Отдача показывает долю эффективного времени, например 0,8 при усталости.</p>
+          <div id="scenarios"></div>
+          <p class="hint" id="probabilities"></p>
+          <h3>Расчёт</h3>
+          <div class="options">
+            <label>Метод<select id="method"><option value="both">Оба метода</option><option value="bellman">Беллман</option><option value="broken_lines">Ломаные</option></select></label>
+            <label>Критерий<select id="criterion"><option value="both">Оба критерия</option><option value="expected">Ожидание</option><option value="worst_case">Гарантия</option></select></label>
+            <label>Точность, баллы<input id="tolerance" type="number" step="any" required></label>
+          </div>
+        </details>
+      </div>
+      <div class="actions">
+        <p id="error" role="alert" hidden></p>
+        <button id="submit" class="primary">Рассчитать план</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
