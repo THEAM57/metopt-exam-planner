@@ -54,10 +54,9 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <details id="math" hidden>
-        <summary>Как рассчитан план</summary>
-        <div id="calculations"></div>
-      </details>
+      <button id="math" type="button" aria-haspopup="dialog" aria-controls="math-dialog" hidden>
+        Как рассчитан план <span aria-hidden="true">↗</span>
+      </button>
       <div class="line foot">
         <span id="source"></span>
         <div class="footer-actions">
@@ -73,6 +72,15 @@
       </div>
     </div>
   </footer>
+  <dialog id="math-dialog" aria-labelledby="math-title">
+    <form method="dialog">
+      <div class="line dialog-head">
+        <h2 id="math-title">Как рассчитан план</h2>
+        <button class="close" aria-label="Закрыть" autofocus>×</button>
+      </div>
+      <div id="calculations" class="body" tabindex="0" role="region" aria-label="Подробности расчёта"></div>
+    </form>
+  </dialog>
   <dialog id="editor" aria-labelledby="edit-title">
     <form id="planner">
       <div class="line dialog-head">

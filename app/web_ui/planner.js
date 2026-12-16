@@ -370,6 +370,11 @@ document.addEventListener('pointerdown', event => {
   if (!scenePicker.contains(event.target)) scenePicker.open = false;
 });
 
+byId('math').onclick = () => {
+  byId('calculations').scrollTop = 0;
+  byId('math-dialog').showModal();
+};
+
 byId('edit').onclick = () => {
   fill(current.request, current.name);
   editor.showModal();

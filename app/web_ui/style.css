@@ -147,14 +147,25 @@ h3 { font-size: 1rem; letter-spacing: -.02em; }
 .foot { min-height: 45px; font-size: .85rem; color: var(--muted); }
 .footer-actions { display: flex; gap: 20px; align-items: center; }
 .footer-actions .icon { width: 15px; height: 15px; }
-#math { border-bottom: 1px solid var(--line); }
-#math summary { padding: 12px 0; }
+#math {
+  width: 100%;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .93rem;
+  font-weight: 550;
+}
+#math span { color: var(--muted); }
+#math:hover { color: var(--focus); }
 #settings { border-top: 1px solid var(--line); }
 summary { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; cursor: pointer; font-weight: 550; font-size: .93rem; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; height: 7px; width: 7px; border-right: 1.8px solid; border-bottom: 1.8px solid; transform: rotate(45deg); margin: 0 5px 4px; }
 details[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
-#calculations { padding-bottom: 24px; font-size: .9rem; }
+#math-dialog { width: min(660px, 100% - 24px); }
+#math-dialog .dialog-head { border-bottom: 1px solid var(--line); }
+#calculations { padding-block: 16px 24px; font-size: .9rem; overscroll-behavior: contain; }
+#calculations:focus-visible { outline-offset: -3px; }
 #calculations h3 { margin: 18px 0 5px; }
 #calculations p { color: var(--muted); margin-bottom: 7px; }
 table { width: 100%; border-collapse: collapse; }
