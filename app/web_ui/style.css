@@ -10,19 +10,17 @@
   --focus: #c4caff;
   --first: #b7b3e1;
   --second: #e4be99;
-  --ocean: url("/assets/ocean.jpg");
+  --mountains: url("/assets/mountains.jpg");
   --forest: url("/assets/forest.jpg");
-  --lake: url("/assets/lake.jpg");
   --graphite: linear-gradient(130deg, #393b3e, #252629 53%, #17181b);
-  --landscape: var(--ocean);
+  --landscape: var(--mountains);
   --scene-position: 50% 50%;
   --scene-shade: linear-gradient(180deg, #090e1350, #090e1320 47%, #080b10a6);
 }
-:root[data-scene=ocean] {
-  --scene-shade: linear-gradient(180deg, #18252014, transparent 52%, #14241e40);
+:root[data-scene=mountains] {
+  --scene-shade: linear-gradient(transparent, transparent);
 }
 :root[data-scene=forest] { --landscape: var(--forest); }
-:root[data-scene=lake] { --landscape: var(--lake); }
 :root[data-scene=graphite] { --landscape: var(--graphite); }
 * { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
@@ -85,9 +83,8 @@ a:hover, .plain:hover, summary:hover { color: var(--text); }
 .scene-choice:has(:checked) { border-color: #e8ebf2b0; background: var(--surface); }
 .scene-choice:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
 .scene-swatch { display: block; aspect-ratio: 2.25; border-radius: 5px; background: var(--swatch) center / cover, #34383c; }
-.scene-swatch.ocean { --swatch: var(--ocean); }
+.scene-swatch.mountains { --swatch: var(--mountains); }
 .scene-swatch.forest { --swatch: var(--forest); }
-.scene-swatch.lake { --swatch: var(--lake); }
 .scene-swatch.graphite { --swatch: var(--graphite); }
 .icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 input, select, button { font: inherit; color: inherit; }
@@ -258,7 +255,7 @@ fieldset .options { padding-bottom: 0; }
 .close:hover { background: #fff2; }
 #loading { color: var(--muted); padding: 4px 0 24px; }
 @media (max-width: 700px) {
-  :root[data-scene=ocean] { --scene-position: 39% 50%; }
+  :root[data-scene=mountains] { --scene-position: 47% 50%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }

@@ -12,9 +12,8 @@ ASSETS = {
     '/style.css': ('web_ui/style.css', 'text/css'),
     '/planner.js': ('web_ui/planner.js', 'text/javascript'),
     '/assets/route.svg': ('web_ui/assets/route.svg', 'image/svg+xml'),
-    '/assets/ocean.jpg': ('web_ui/assets/ocean.jpg', 'image/jpeg'),
+    '/assets/mountains.jpg': ('web_ui/assets/mountains.jpg', 'image/jpeg'),
     '/assets/forest.jpg': ('web_ui/assets/forest.jpg', 'image/jpeg'),
-    '/assets/lake.jpg': ('web_ui/assets/lake.jpg', 'image/jpeg'),
     '/examples/two-day': ('data/two_day_example.json', 'application/json'),
     '/examples/week': ('data/week_example.json', 'application/json'),
 }

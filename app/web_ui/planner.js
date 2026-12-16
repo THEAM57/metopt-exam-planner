@@ -347,7 +347,7 @@ function applyScene(value) {
 try {
   applyScene(localStorage.getItem(sceneStorageKey));
 } catch {
-  applyScene('ocean');
+  applyScene('mountains');
 }
 
 scenePicker.addEventListener('change', event => {
