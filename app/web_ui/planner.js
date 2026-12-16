@@ -272,7 +272,7 @@ function render() {
   renderMath(runs, request);
   byId('source').textContent = titles[name] ?? 'Ваш план';
   byId('loading').hidden = true;
-  byId('plan').hidden = byId('foot').hidden = false;
+  byId('plan').hidden = byId('math').hidden = byId('download').hidden = false;
 }
 
 function markChanged() {

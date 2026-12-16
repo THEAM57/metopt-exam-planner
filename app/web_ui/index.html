@@ -11,8 +11,8 @@
 </head>
 <body>
   <div class="scene" aria-hidden="true"></div>
-  <div class="wrap workspace">
-    <header class="line masthead">
+  <header class="masthead">
+    <div class="wrap line masthead-inner">
       <div class="brand">
         <img src="/assets/route.svg" alt="" width="31" height="31">
         Daily Map
@@ -29,44 +29,50 @@
             <label class="scene-choice"><input type="radio" name="scene" value="graphite"><span class="scene-swatch graphite"></span><span>Графит</span></label>
           </div>
         </details>
-        <a class="quiet" href="https://github.com/THEAM57/metopt-exam-planner" target="_blank" rel="noopener" aria-label="Документация">
-          <span class="docs-label">Документация</span>
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
-        </a>
       </div>
-    </header>
-    <main>
-      <div class="line heading">
-        <h1>План подготовки</h1>
-        <button id="edit" class="primary" disabled>
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 12-12a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
-          Изменить план
-        </button>
-      </div>
-      <p id="loading" role="status">Загружаем расписание…</p>
-      <section id="plan" hidden aria-label="Расписание подготовки">
-        <div class="line toolbar">
-          <h2 id="period"></h2>
-          <div id="priorities" role="group" aria-label="Что важнее">
-            <button data-criterion="expected" aria-pressed="true">Выше средний балл</button>
-            <button data-criterion="worst_case" aria-pressed="false">Меньше риска</button>
-          </div>
+    </div>
+  </header>
+  <main class="wrap workspace">
+    <div class="line heading">
+      <h1>План подготовки</h1>
+      <button id="edit" class="primary" disabled>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 12-12a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
+        Изменить план
+      </button>
+    </div>
+    <p id="loading" role="status">Загружаем расписание…</p>
+    <section id="plan" hidden aria-label="Расписание подготовки">
+      <div class="line toolbar">
+        <h2 id="period"></h2>
+        <div id="priorities" role="group" aria-label="Что важнее">
+          <button data-criterion="expected" aria-pressed="true">Выше средний балл</button>
+          <button data-criterion="worst_case" aria-pressed="false">Меньше риска</button>
         </div>
-        <div id="calendar" aria-live="polite"></div>
-        <details id="math">
-          <summary>Как рассчитан план</summary>
-          <div id="calculations"></div>
-        </details>
-      </section>
-      <div class="line foot" id="foot" hidden>
-        <span id="source"></span>
-        <button id="download" class="plain">
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-          Скачать JSON
-        </button>
       </div>
-    </main>
-  </div>
+      <div id="calendar" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <details id="math" hidden>
+        <summary>Как рассчитан план</summary>
+        <div id="calculations"></div>
+      </details>
+      <div class="line foot">
+        <span id="source"></span>
+        <div class="footer-actions">
+          <a class="plain" href="https://github.com/THEAM57/metopt-exam-planner" target="_blank" rel="noopener">
+            Документация
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+          </a>
+          <button id="download" class="plain" hidden>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            Скачать JSON
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
   <dialog id="editor" aria-labelledby="edit-title">
     <form id="planner">
       <div class="line dialog-head">
