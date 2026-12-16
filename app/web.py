@@ -16,6 +16,7 @@ ASSETS = {
     '/assets/forest.jpg': ('web_ui/assets/forest.jpg', 'image/jpeg'),
     '/examples/two-day': ('data/two_day_example.json', 'application/json'),
     '/examples/week': ('data/week_example.json', 'application/json'),
+    '/examples/three-subjects': ('data/three_subject_example.json', 'application/json'),
 }
 
 

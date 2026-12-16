@@ -3,6 +3,8 @@ from fractions import Fraction
 from heapq import heappop, heappush
 from time import perf_counter
 
+from .three_subjects import bellman_three, tangent_search
+
 
 def bellman(problem, criterion):
     parents = [{0: None}]
@@ -158,11 +160,13 @@ def solve(problem, method, criterion, tolerance=Fraction(1, 100), *, max_evaluat
 
     started = perf_counter()
     if method == 'bellman':
-        result = bellman(problem, criterion)
+        method_solver = bellman_three if len(problem.subjects) == 3 else bellman
+        result = method_solver(problem, criterion)
     elif method == 'broken_lines':
         if tolerance <= 0:
             raise ValueError('Точность должна быть положительной.')
-        result = broken_lines(problem, criterion, tolerance, max_evaluations=max_evaluations)
+        method_solver = tangent_search if len(problem.subjects) == 3 else broken_lines
+        result = method_solver(problem, criterion, tolerance, max_evaluations=max_evaluations)
     else:
         raise ValueError(f'Неизвестный метод расчёта: {method}.')
 

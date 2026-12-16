@@ -18,7 +18,7 @@ def run_request(request, *, max_evaluations=None):
             continuous = runs['broken_lines']
             gap_upper = continuous['bounds']['upper'] - bellman_value
             if gap_upper < 0:
-                raise ArithmeticError('Верхняя граница метода ломаных ниже результата Беллмана.')
+                raise ArithmeticError('Верхняя граница непрерывного расчёта ниже результата Беллмана.')
             continuous['bounds']['gain_over_bellman_at_most'] = gap_upper
             continuous['log']['checks']['covers_bellman'] = True
         result['runs'].extend(runs.values())

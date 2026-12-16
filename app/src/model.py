@@ -13,7 +13,7 @@ class Subject:
 class Scenario:
     name: str
     probability: Fraction
-    half_score_hours: tuple[Fraction, Fraction]
+    half_score_hours: tuple[Fraction, ...]
     focus_factor: Fraction = Fraction(1)
 
     @property
@@ -34,7 +34,7 @@ class Scores:
 @dataclass(frozen=True)
 class Problem:
     daily_hours: tuple[int, ...]
-    subjects: tuple[Subject, Subject]
+    subjects: tuple[Subject, ...]
     scenarios: tuple[Scenario, ...]
 
     @property
@@ -45,13 +45,15 @@ class Problem:
     def early_hours(self):
         return sum(self.daily_hours[:self.subjects[0].deadline_day])
 
-    def scores(self, first, second):
-        first_weight, second_weight = (subject.max_score for subject in self.subjects)
+    def scores(self, *allocation):
+        weights = tuple(subject.max_score for subject in self.subjects)
         by_scenario = {}
         expected = Fraction(0)
         for scenario in self.scenarios:
-            k1, k2 = scenario.effective_half_score_hours
-            score = first_weight * first / (first + k1) + second_weight * second / (second + k2)
+            score = sum(
+                weight * hours / (hours + half_score)
+                for weight, hours, half_score in zip(weights, allocation, scenario.effective_half_score_hours)
+            )
             by_scenario[scenario.name] = score
             expected += scenario.probability * score
         return Scores(by_scenario, expected, min(by_scenario.values()))

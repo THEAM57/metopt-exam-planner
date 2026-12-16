@@ -75,8 +75,8 @@ def parse_request(data):
         if hours > 24:
             raise ValueError(f'daily_hours[{index}]: в сутках не может быть больше 24 часов подготовки.')
 
-    if not isinstance(data['subjects'], list) or len(data['subjects']) != 2:
-        raise ValueError('subjects: требуется ровно два предмета.')
+    if not isinstance(data['subjects'], list) or len(data['subjects']) not in (2, 3):
+        raise ValueError('subjects: требуется два или три предмета.')
     subjects = []
     for index, subject in enumerate(data['subjects']):
         path = f'subjects[{index}]'
@@ -86,12 +86,14 @@ def parse_request(data):
             integer(subject['deadline_day'], f'{path}.deadline_day', 1),
             positive(subject['max_score'], f'{path}.max_score'),
         ))
-    first, second = subjects
-    if first.name == second.name:
+    if len({subject.name for subject in subjects}) != len(subjects):
         raise ValueError('subjects: названия предметов должны различаться.')
-    if not first.deadline_day < second.deadline_day == len(daily_hours):
-        raise ValueError('subjects: первый срок должен быть раньше второго, а второй совпадать с последним днём.')
-    if not finite(first.max_score + second.max_score):
+    deadlines = [subject.deadline_day for subject in subjects]
+    if any(left >= right for left, right in zip(deadlines, deadlines[1:])):
+        raise ValueError('subjects: первый срок должен быть раньше второго, сроки должны строго возрастать.')
+    if deadlines[-1] != len(daily_hours):
+        raise ValueError('subjects: последний срок должен совпадать с последним днём.')
+    if not finite(sum(subject.max_score for subject in subjects)):
         raise ValueError('subjects: суммарная шкала баллов слишком велика для численного расчёта.')
 
     if not isinstance(data['scenarios'], list) or not data['scenarios']:
@@ -101,7 +103,7 @@ def parse_request(data):
         path = f'scenarios[{index}]'
         fields(scenario, path, ('name', 'probability', 'half_score_hours'), ('focus_factor',))
         parameters = scenario['half_score_hours']
-        if not isinstance(parameters, list) or len(parameters) != 2:
+        if not isinstance(parameters, list) or len(parameters) != len(subjects):
             raise ValueError(f'{path}.half_score_hours: ожидается по одному числу на предмет.')
         focus = positive(scenario.get('focus_factor', 1), f'{path}.focus_factor')
         if focus > 1:
@@ -120,7 +122,7 @@ def parse_request(data):
     methods = options(data.get('method', 'both'), 'method', ('bellman', 'broken_lines'))
     criteria = options(data.get('criterion', 'both'), 'criterion', ('expected', 'worst_case'))
     tolerance = positive(data.get('tolerance', Fraction(1, 100)), 'tolerance')
-    return Request(Problem(daily_hours, (first, second), tuple(scenarios)), methods, criteria, tolerance)
+    return Request(Problem(daily_hours, tuple(subjects), tuple(scenarios)), methods, criteria, tolerance)
 
 
 def invalid_constant(token):

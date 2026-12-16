@@ -7,7 +7,12 @@ const comparisonScore = new Intl.NumberFormat('ru', { minimumFractionDigits: 2, 
 const shortHours = new Intl.NumberFormat('ru', { maximumFractionDigits: 2 });
 const scorePlural = new Intl.PluralRules('ru', { maximumFractionDigits: 3 });
 const plural = new Intl.PluralRules('ru');
-const titles = { week: 'Пример на неделю', 'two-day': 'Пример на два дня' };
+const titles = {
+  week: 'Пример на неделю',
+  'two-day': 'Пример на два дня',
+  'three-subjects': 'Пример на три предмета',
+};
+const subjectColors = ['first', 'second', 'third'];
 let current;
 let draftName;
 let dayValues;
@@ -69,30 +74,92 @@ function resizeCalendar(length) {
 }
 
 function subject(data, index) {
+  const subjects = byId('subjects');
+  const scores = byId('scores');
   const row = el('div', undefined, 'subject');
   const name = el('input');
-  const title = 'Предмет ' + (index + 1);
   Object.assign(name, { name: 'name', value: data.name, required: true, maxLength: 80 });
-  name.setAttribute('aria-label', title);
   const deadline = el('select');
   deadline.name = 'deadline_day';
   deadline.setAttribute('aria-describedby', 'deadline-hint');
-  deadline.addEventListener('change', updateDeadlineOptions);
-  deadline.setAttribute('aria-label', 'Последний день подготовки, ' + title.toLowerCase());
-  for (let day = 1 + index; day <= 30 + index; day++) {
-    deadline.add(new Option('День ' + day, day));
-  }
+  for (let day = 1; day <= 31; day++) deadline.add(new Option('День ' + day, day));
   deadline.value = data.deadline_day;
-  if (index === 1) deadline.addEventListener('change', () => resizeCalendar(Number(deadline.value)));
-  row.append(name, deadline);
-  byId('subjects').append(row);
-  byId('scores').append(field(title, 'max_score', data.max_score));
+  deadline.addEventListener('change', updateDeadlineOptions);
+  const remove = el('button', undefined, 'close remove-subject');
+  remove.type = 'button';
+  remove.onclick = () => {
+    const position = [...subjects.children].indexOf(row);
+    row.remove();
+    scores.children[position].remove();
+    updateScenarioFields(position, false);
+    updateSubjectControls();
+    markChanged();
+    byId('add-subject').focus();
+  };
+  row.append(name, deadline, remove);
+  subjects.insertBefore(row, subjects.children[index] ?? null);
+  scores.insertBefore(field('Предмет', 'max_score', data.max_score), scores.children[index] ?? null);
+  return name;
 }
 
 function updateDeadlineOptions() {
-  const [first, second] = byId('subjects').querySelectorAll('select');
-  for (const option of first.options) option.disabled = Number(option.value) >= Number(second.value);
-  for (const option of second.options) option.disabled = Number(option.value) <= Number(first.value);
+  const deadlines = [...byId('subjects').querySelectorAll('select')];
+  deadlines.forEach((select, index) => {
+    const previous = Number(deadlines[index - 1]?.value ?? 0);
+    const next = Number(deadlines[index + 1]?.value ?? 32);
+    for (const option of select.options) {
+      option.disabled = Number(option.value) <= previous || Number(option.value) >= next;
+    }
+  });
+  resizeCalendar(Number(deadlines[deadlines.length - 1].value));
+}
+
+function updateSubjectControls() {
+  const subjects = [...byId('subjects').children];
+  const removable = subjects.length === 3;
+  subjects.forEach((row, i) => {
+    const title = 'Предмет ' + (i + 1);
+    row.querySelector('input').setAttribute('aria-label', title);
+    row.querySelector('select').setAttribute('aria-label', 'Последний день подготовки, ' + title.toLowerCase());
+    const remove = row.querySelector('button');
+    remove.hidden = !removable;
+    remove.setAttribute('aria-label', 'Удалить предмет ' + (i + 1));
+    byId('scores').children[i].firstChild.textContent = title;
+  });
+  byId('subjects').classList.toggle('three-subjects', removable);
+  byId('add-subject').hidden = removable;
+  byId('continuous-option').textContent = removable ? 'Касательные' : 'Ломаные';
+  updateDeadlineOptions();
+}
+
+function scenarioFields(row, values) {
+  const focus = row.querySelector('[name=focus_factor]')?.value ?? 1;
+  row.replaceChildren(...values.map((hours, i) => field('Предмет ' + (i + 1) + ', ч', 'half_score_hours', hours)),
+    field('Отдача', 'focus_factor', focus));
+}
+
+function updateScenarioFields(index, adding) {
+  for (const row of byId('scenarios').querySelectorAll('.scenario-options')) {
+    const values = [...row.querySelectorAll('[name=half_score_hours]')].map(input => input.value);
+    values.splice(index, adding ? 0 : 1, ...(adding ? [2] : []));
+    scenarioFields(row, values);
+  }
+}
+
+function addThirdSubject() {
+  const deadlines = [...byId('subjects').querySelectorAll('select')].map(input => Number(input.value));
+  if (deadlines.length !== 2) return;
+  let index = 2;
+  let day = deadlines[1] + 1;
+  if (day > 31) {
+    index = deadlines[1] - deadlines[0] > 1 ? 1 : 0;
+    day = deadlines[index] - 1;
+  }
+  const input = subject({ name: '', deadline_day: day, max_score: 10 }, index);
+  updateScenarioFields(index, true);
+  updateSubjectControls();
+  markChanged();
+  input.focus();
 }
 
 function scenario(data) {
@@ -111,12 +178,9 @@ function scenario(data) {
   input.max = 1;
   input.setAttribute('aria-describedby', 'probabilities');
   top.append(field('Название', 'name', data.name, 'text'), probability, remove);
-  const row = el('div', undefined, 'options');
-  row.append(
-    field('Предмет 1, ч', 'first', data.half_score_hours[0]),
-    field('Предмет 2, ч', 'second', data.half_score_hours[1]),
-    field('Отдача', 'focus_factor', data.focus_factor ?? 1),
-  );
+  const row = el('div', undefined, 'options scenario-options');
+  row.append(field('Отдача', 'focus_factor', data.focus_factor ?? 1));
+  scenarioFields(row, data.half_score_hours);
   box.append(el('legend'), top, row);
   byId('scenarios').append(box);
 }
@@ -154,9 +218,8 @@ function fill(data, name) {
   draftName = name;
   dayValues = [...data.daily_hours];
   for (const id of ['hours', 'subjects', 'scores', 'scenarios']) byId(id).replaceChildren();
-  resizeCalendar(dayValues.length);
   data.subjects.forEach(subject);
-  updateDeadlineOptions();
+  updateSubjectControls();
   data.scenarios.forEach(scenario);
   numberScenarios();
   for (const key of ['method', 'criterion', 'tolerance']) byId(key).value = data[key];
@@ -171,11 +234,8 @@ function readForm() {
     deadline_day: Number(row.querySelector('select').value),
     max_score: Number(byId('scores').children[i].querySelector('input').value),
   }));
-  if (subjects[0].deadline_day >= subjects[1].deadline_day) {
-    throw Error('Укажите для первого предмета более ранний день, чем для второго.');
-  }
-  if (subjects.some(s => !s.name) || subjects[0].name === subjects[1].name) {
-    throw Error('Введите два разных названия предметов.');
+  if (subjects.some(s => !s.name) || new Set(subjects.map(s => s.name)).size !== subjects.length) {
+    throw Error('Названия предметов должны различаться.');
   }
   const scenarios = Array.from(byId('scenarios').children, row => {
     const values = Object.fromEntries([...row.querySelectorAll('input')].map(input => [input.name, input.value]));
@@ -189,7 +249,7 @@ function readForm() {
     return {
       name: values.name.trim(),
       probability: Number(values.probability),
-      half_score_hours: [Number(values.first), Number(values.second)],
+      half_score_hours: [...row.querySelectorAll('[name=half_score_hours]')].map(input => Number(input.value)),
       focus_factor: Number(values.focus_factor),
     };
   });
@@ -220,7 +280,7 @@ function drawSchedule(data, run, subjects) {
     const plot = el('div', undefined, 'plot');
     plot.style.setProperty('--days', Math.min(7, run.schedule.length));
     const week = run.schedule.slice(start, start + 7);
-    if (week.every(([first, second]) => first + second === 0)) {
+    if (week.every(allocation => allocation.every(hours => hours === 0))) {
       const firstDay = start + 1;
       const lastDay = start + week.length;
       const period = firstDay === lastDay ? 'День ' + firstDay : 'Дни ' + firstDay + '–' + lastDay;
@@ -247,11 +307,11 @@ function drawSchedule(data, run, subjects) {
       const smallValues = el('div', undefined, 'small-values');
       hours.forEach((h, j) => {
         if (!h) return;
-        const segment = el('div', h + ' ч', j ? 'block second' : 'block');
+        const segment = el('div', h + ' ч', 'block ' + subjectColors[j]);
         segment.style.height = 100 * h / maximum + '%';
         if (h / maximum < .12) {
           segment.textContent = '';
-          smallValues.append(el('span', h, j ? 'second-value' : 'first-value'));
+          smallValues.append(el('span', h, subjectColors[j] + '-value'));
         }
         column.append(segment);
         text.push(data.subjects[j] + ' · ' + h + ' ч');
@@ -265,7 +325,7 @@ function drawSchedule(data, run, subjects) {
       day.setAttribute('aria-label', title + '. ' + text.join(', '));
       const caption = el('div', String(ordinal), 'dayname');
       if (deadline !== undefined) {
-        caption.append(el('span', '', deadline === 1 ? 'deadline-dot second-dot' : 'deadline-dot'));
+        caption.append(el('span', '', 'deadline-dot ' + subjectColors[deadline] + '-dot'));
       }
       day.append(column, caption, smallValues, el('span', text.join('\n'), 'tooltip'));
       day.onclick = () => {
@@ -290,11 +350,16 @@ function drawSchedule(data, run, subjects) {
   return graph;
 }
 
+function continuousName(run, short = false) {
+  if (run.log.algorithm === 'tangent_envelopes') return short ? 'Касательные' : 'Метод касательных';
+  return short ? 'Ломаные' : 'Метод ломаных';
+}
+
 function scenarioTable(runs, request) {
   const table = el('table', undefined, 'scenario-results');
   table.append(el('caption', 'Баллы по сценариям'));
   const headings = table.createTHead().insertRow();
-  for (const title of ['Сценарий', ...runs.map(run => run.schedule ? 'Беллман' : 'Ломаные')]) {
+  for (const title of ['Сценарий', ...runs.map(run => run.schedule ? 'Беллман' : continuousName(run, true))]) {
     const heading = el('th', title);
     heading.scope = 'col';
     headings.append(heading);
@@ -330,11 +395,11 @@ function renderMath(runs, request) {
 
   for (const run of runs) {
     const integer = Boolean(run.schedule);
-    const method = integer ? 'Беллман' : 'Метод ломаных';
+    const method = integer ? 'Беллман' : continuousName(run);
     const card = el('section', undefined, 'method-card');
     const hours = el('dl', undefined, 'method-hours');
     run.hours.forEach((value, i) => {
-      const row = el('div', undefined, i === 0 ? 'first-value' : 'second-value');
+      const row = el('div', undefined, subjectColors[i] + '-value');
       row.append(el('dt', request.subjects[i].name), el('dd', shortHours.format(value) + ' ч'));
       hours.append(row);
     });
@@ -379,14 +444,14 @@ function render() {
   byId('period').textContent = request.criterion === 'both' ? period : period + ' · ' + mode;
   const legend = el('div', undefined, 'legend');
   data.subjects.forEach((subject, i) => {
-    const key = el('div', subject, 'key');
+    const key = el('div', subject, 'key ' + subjectColors[i]);
     key.append(el('b', number.format(main.hours[i]) + ' ч'), el('span', '· до дня ' + request.subjects[i].deadline_day, 'deadline-label'));
     legend.append(key);
   });
   const calendar = byId('calendar');
   calendar.replaceChildren(legend);
   if (main.schedule) calendar.append(drawSchedule(data, main, request.subjects));
-  else calendar.append(el('p', 'Дробные часы по методу ломаных. Для календаря выберите Беллмана.', 'fractional'));
+  else calendar.append(el('p', 'Дробная оценка. Для календаря выберите Беллмана.', 'fractional'));
   const outcome = el('div', undefined, 'outcome');
   for (const [key, title] of [['expected', 'В среднем'], ['worst_case', 'В худшем случае']]) {
     const item = el('span', title + ' ', priority === key ? 'selected' : '');
@@ -570,8 +635,9 @@ for (const button of document.querySelectorAll('[data-criterion]')) {
     savePlan();
   };
 }
+byId('add-subject').onclick = addThirdSubject;
 byId('add-scenario').onclick = () => {
-  scenario({ name: '', probability: '', half_score_hours: [1, 1] });
+  scenario({ name: '', probability: '', half_score_hours: Array(byId('subjects').children.length).fill(1) });
   numberScenarios();
   byId('scenarios').lastElementChild.querySelector('input').focus();
   markChanged();

@@ -97,11 +97,13 @@
           <div>
             <button type="button" data-example="two-day">Два дня</button>
             <button type="button" data-example="week">Неделя</button>
+            <button type="button" data-example="three-subjects">Три предмета</button>
           </div>
         </div>
         <div class="subject-labels"><h3>Предметы</h3><span>Срок включительно</span></div>
         <div id="subjects"></div>
-        <p id="deadline-hint" class="hint">Срок первого предмета должен быть раньше второго. Чтобы продлить план, измените второй срок.</p>
+        <button id="add-subject" type="button">+ Третий предмет</button>
+        <p id="deadline-hint" class="hint">Укажите сроки по порядку. Последний срок задаёт длину плана.</p>
         <div class="line hours-title"><h3>Часы по дням</h3><span id="total"></span></div>
         <div id="hours"></div>
         <details id="settings">
@@ -117,7 +119,7 @@
           <div id="scenarios"></div>
           <h3>Расчёт</h3>
           <div class="options">
-            <label>Метод<select id="method"><option value="both">Оба метода</option><option value="bellman">Беллман</option><option value="broken_lines">Ломаные</option></select></label>
+            <label>Метод<select id="method"><option value="both">Оба метода</option><option value="bellman">Беллман</option><option id="continuous-option" value="broken_lines">Ломаные</option></select></label>
             <label>Критерий<select id="criterion"><option value="both">Оба критерия</option><option value="expected">Ожидание</option><option value="worst_case">Гарантия</option></select></label>
             <label>Точность, баллы<input id="tolerance" type="number" step="any" required></label>
           </div>

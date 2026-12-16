@@ -7,7 +7,7 @@ from .src.run import run_request
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='Распределение часов подготовки к двум экзаменам.')
+    parser = argparse.ArgumentParser(description='Распределение часов подготовки к двум или трём экзаменам.')
     parser.add_argument('input', type=Path, help='входной файл JSON')
     parser.add_argument('-o', '--output', type=Path, help='файл результата JSON, по умолчанию вывод в терминал')
     args = parser.parse_args(argv)
