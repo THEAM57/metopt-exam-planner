@@ -1,0 +1,176 @@
+{
+  "subjects": [
+    "Предмет 1",
+    "Предмет 2"
+  ],
+  "daily_hours": [
+    2,
+    1
+  ],
+  "runs": [
+    {
+      "method": "bellman",
+      "criterion": "expected",
+      "hours": [
+        2,
+        1
+      ],
+      "schedule": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "scores": {
+        "by_scenario": {
+          "Сценарий 1": 9.166666666666666,
+          "Сценарий 2": 7.333333333333333
+        },
+        "expected": 8.708333333333334,
+        "worst_case": 7.333333333333333
+      },
+      "objective": 8.708333333333334,
+      "log": {
+        "checks": {
+          "day_limits": true,
+          "deadlines": true,
+          "integer_nonnegative_hours": true,
+          "matches_final_state": true,
+          "objective_matches_state": true
+        },
+        "iterations": 2,
+        "transitions": 6,
+        "states_by_day": [
+          1,
+          3,
+          3
+        ],
+        "elapsed_seconds": 9.824999142438173e-05
+      }
+    },
+    {
+      "method": "broken_lines",
+      "criterion": "expected",
+      "hours": [
+        1.5274165966636317,
+        1.4725834033363683
+      ],
+      "scores": {
+        "by_scenario": {
+          "Сценарий 1": 9.335857877344344,
+          "Сценарий 2": 7.614303642644054
+        },
+        "expected": 8.905469318669272,
+        "worst_case": 7.614303642644054
+      },
+      "objective": 8.905469318669272,
+      "bounds": {
+        "lower": 8.905469318669272,
+        "upper": 8.915417321655232,
+        "gap": 0.009948002985959728,
+        "tolerance": 0.01,
+        "tolerance_reached": true,
+        "gain_over_bellman_at_most": 0.20708398832189803
+      },
+      "log": {
+        "checks": {
+          "early_capacity": true,
+          "total_hours": true,
+          "objective_matches_lower_bound": true,
+          "bounds_ordered": true,
+          "covers_bellman": true
+        },
+        "iterations": 287,
+        "evaluations": 289,
+        "termination": "tolerance",
+        "elapsed_seconds": 0.014360250090248883
+      }
+    },
+    {
+      "method": "bellman",
+      "criterion": "worst_case",
+      "hours": [
+        1,
+        2
+      ],
+      "schedule": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "scores": {
+        "by_scenario": {
+          "Сценарий 1": 9.0,
+          "Сценарий 2": 7.5
+        },
+        "expected": 8.625,
+        "worst_case": 7.5
+      },
+      "objective": 7.5,
+      "log": {
+        "checks": {
+          "day_limits": true,
+          "deadlines": true,
+          "integer_nonnegative_hours": true,
+          "matches_final_state": true,
+          "objective_matches_state": true
+        },
+        "iterations": 2,
+        "transitions": 6,
+        "states_by_day": [
+          1,
+          3,
+          3
+        ],
+        "elapsed_seconds": 8.029199671000242e-05
+      }
+    },
+    {
+      "method": "broken_lines",
+      "criterion": "worst_case",
+      "hours": [
+        1.4039173494111183,
+        1.5960826505888817
+      ],
+      "scores": {
+        "by_scenario": {
+          "Сценарий 1": 9.312825442364241,
+          "Сценарий 2": 7.626275621845625
+        },
+        "expected": 8.891187987234588,
+        "worst_case": 7.626275621845625
+      },
+      "objective": 7.626275621845625,
+      "bounds": {
+        "lower": 7.626275621845625,
+        "upper": 7.636235996538071,
+        "gap": 0.009960374692445545,
+        "tolerance": 0.01,
+        "tolerance_reached": true,
+        "gain_over_bellman_at_most": 0.13623599653807106
+      },
+      "log": {
+        "checks": {
+          "early_capacity": true,
+          "total_hours": true,
+          "objective_matches_lower_bound": true,
+          "bounds_ordered": true,
+          "covers_bellman": true
+        },
+        "iterations": 323,
+        "evaluations": 325,
+        "termination": "tolerance",
+        "elapsed_seconds": 0.011775291990488768
+      }
+    }
+  ]
+}
